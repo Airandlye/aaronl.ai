@@ -1,6 +1,5 @@
-/* Sanzo Wada 12-plate radial fan & book-flip controller — defaults to No. 245 */
+/* Sanzo Wada 12-plate radial fan controller — defaults to No. 245 */
 (function () {
-  var ORDER = ["339", "343", "243", "263", "279", "321", "318", "245", "340", "255", "325", "288"];
   var PLATES = {
     "339": "Light · Ochraceous Salmon · English Red · Light Glaucous Blue · Violet Blue",
     "343": "Light · Ivory Buff · Burnt Sienna · Deep Grayish Olive · Vandar Poel's Blue",
@@ -19,17 +18,9 @@
   var root = document.documentElement;
   var buttons = document.querySelectorAll(".wada-leaf[data-plate]");
   var caption = document.getElementById("wada-caption");
-  var counter = document.getElementById("wada-count");
-  var prevBtn = document.getElementById("wada-prev");
-  var nextBtn = document.getElementById("wada-next");
 
   function setPlate(plate, save) {
     var key = PLATES[plate] ? plate : "245";
-    var idx = ORDER.indexOf(key);
-    if (idx === -1) {
-      key = "245";
-      idx = 7;
-    }
     root.setAttribute("data-wada", key);
     buttons.forEach(function (btn) {
       var active = btn.getAttribute("data-plate") === key;
@@ -38,10 +29,6 @@
     if (caption) {
       caption.textContent = "No. " + key + " — " + PLATES[key];
     }
-    if (counter) {
-      var num = idx + 1;
-      counter.textContent = (num < 10 ? "0" + num : String(num)) + "/12";
-    }
     if (save) {
       try {
         localStorage.setItem("aaronl-wada-v2", key);
@@ -49,26 +36,11 @@
     }
   }
 
-  function stepPlate(delta) {
-    var current = root.getAttribute("data-wada") || "245";
-    var idx = ORDER.indexOf(current);
-    if (idx === -1) idx = 7;
-    var nextKey = ORDER[(idx + delta + ORDER.length) % ORDER.length];
-    setPlate(nextKey, true);
-  }
-
   buttons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       setPlate(btn.getAttribute("data-plate"), true);
     });
   });
-
-  if (prevBtn) {
-    prevBtn.addEventListener("click", function () { stepPlate(-1); });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", function () { stepPlate(1); });
-  }
 
   var initial = root.getAttribute("data-wada") || "245";
   setPlate(initial, false);
