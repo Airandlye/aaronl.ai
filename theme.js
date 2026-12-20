@@ -1,18 +1,18 @@
-/* Sanzo Wada 12-plate theme controller — defaults to Plate No. 339 */
+/* Sanzo Wada 12-plate theme controller (6 Light + 6 Dark) — defaults to No. 339 */
 (function () {
   var PLATES = {
-    "339": "Ochraceous Salmon · English Red · Light Glaucous Blue · Violet Blue",
-    "343": "Ivory Buff · Burnt Sienna · Deep Grayish Olive · Vandar Poel's Blue",
-    "243": "Ivory Buff · Raw Sienna · Olive Green · Slate Color",
-    "249": "Ecru · Olive Ocher · Hay's Russet · Dark Medici Blue",
-    "263": "Turquoise Green · Pinkish Cinnamon · Burnt Sienna · Slate Color",
-    "268": "Nile Blue · Light Brown Drab · Raw Sienna · Deep Slate Olive",
-    "271": "Cobalt Green · Green Blue · Pomegranate Purple · Deep Slate Green",
-    "279": "Ecru · Vinaceous Cinnamon · Raw Sienna · Dark Tyrian Blue",
-    "296": "Sulpher Yellow · Ochraceous Salmon · Pale Raw Umber · Slate Color",
-    "302": "Nile Blue · Cream Yellow · Ecru · Antwerp Blue",
-    "310": "Sulpher Yellow · Pinkish Cinnamon · Olive · Deep Slate Olive",
-    "321": "Sulpher Yellow · Salvia Blue · Light Brown Drab · Deep Slate Olive"
+    "339": "Light · Ochraceous Salmon · English Red · Light Glaucous Blue · Violet Blue",
+    "343": "Light · Ivory Buff · Burnt Sienna · Deep Grayish Olive · Vandar Poel's Blue",
+    "243": "Light · Ivory Buff · Raw Sienna · Olive Green · Slate Color",
+    "263": "Light · Turquoise Green · Pinkish Cinnamon · Burnt Sienna · Slate Color",
+    "279": "Light · Ecru · Vinaceous Cinnamon · Raw Sienna · Dark Tyrian Blue",
+    "321": "Light · Sulpher Yellow · Salvia Blue · Light Brown Drab · Deep Slate Olive",
+    "318": "Dark · Light Brownish Olive · Blackish Olive · Dusky Green · Deep Slate Green",
+    "245": "Dark · Carmine Red · Oil Green · Slate Color · Dark Tyrian Blue",
+    "340": "Dark · Peach Red · Sea Green · Neutral Gray · Black",
+    "255": "Dark · Raw Sienna · Pyrite Yellow · Calamine Blue · Black",
+    "325": "Dark · Eugenia Red · Naples Yellow · Yellow Ocher · Deep Slate Green",
+    "288": "Dark · Yellow Orange · Sepia · Taupe Brown · Black"
   };
 
   var root = document.documentElement;

@@ -34,6 +34,8 @@
   --measure: 760px;
 }
 
+/* ── 6 Light-Ground (Washi) 4-Color Combinations ────────────────────────── */
+
 /* No. 343: Ivory Buff (#EBD3A2), Burnt Sienna (#AE5224),
    Deep Grayish Olive (#635A3A), Vandar Poel's Blue (#064F6E) */
 :root[data-wada="343"] {
@@ -76,27 +78,6 @@
   --tag-4-bg: #ebd9b4; --tag-4-fg: #544118;
 }
 
-/* No. 249: Ecru (#C2AE93), Olive Ocher (#D6B43E),
-   Hay's Russet (#793327), Dark Medici Blue (#547076) */
-:root[data-wada="249"] {
-  --bg-top: #f7f3eb;
-  --bg-band: #ebe3d4;
-  --bg-card: #fcfaf6;
-  --ink: #24363a;
-  --ink-body: #364b50;
-  --ink-muted: #665d52;
-  --accent: #793327;
-  --accent-soft: rgba(121, 51, 39, 0.13);
-  --border: rgba(36, 54, 58, 0.13);
-  --border-strong: rgba(36, 54, 58, 0.28);
-  --photo-shadow: 0 12px 28px rgba(36, 54, 58, 0.1);
-
-  --tag-1-bg: #d5e1e3; --tag-1-fg: #243e43;
-  --tag-2-bg: #ebd6d2; --tag-2-fg: #793327;
-  --tag-3-bg: #efe4be; --tag-3-fg: #5c4a0d;
-  --tag-4-bg: #e2d8ca; --tag-4-fg: #4a3f31;
-}
-
 /* No. 263: Turquoise Green (#B5DECC), Pinkish Cinnamon (#EEB480),
    Burnt Sienna (#AE5224), Slate Color (#34454C) */
 :root[data-wada="263"] {
@@ -116,48 +97,6 @@
   --tag-2-bg: #f6e1cd; --tag-2-fg: #823b15;
   --tag-3-bg: #dce3e6; --tag-3-fg: #293940;
   --tag-4-bg: #f2d5bc; --tag-4-fg: #6e3b14;
-}
-
-/* No. 268: Nile Blue (#BCE4E5), Light Brown Drab (#B59392),
-   Raw Sienna (#BB7125), Deep Slate Olive (#253122) */
-:root[data-wada="268"] {
-  --bg-top: #f1f8f8;
-  --bg-band: #ece2e1;
-  --bg-card: #fafdfd;
-  --ink: #253122;
-  --ink-body: #334130;
-  --ink-muted: #665a59;
-  --accent: #a66019;
-  --accent-soft: rgba(187, 113, 37, 0.14);
-  --border: rgba(37, 49, 34, 0.13);
-  --border-strong: rgba(37, 49, 34, 0.28);
-  --photo-shadow: 0 12px 28px rgba(37, 49, 34, 0.1);
-
-  --tag-1-bg: #cbeaeb; --tag-1-fg: #184648;
-  --tag-2-bg: #ead9d8; --tag-2-fg: #5c3b3a;
-  --tag-3-bg: #f2dfc8; --tag-3-fg: #78440e;
-  --tag-4-bg: #dce2da; --tag-4-fg: #253122;
-}
-
-/* No. 271: Cobalt Green (#96D1AA), Green Blue (#099197),
-   Pomegranate Purple (#B71F57), Deep Slate Green (#112F2C) */
-:root[data-wada="271"] {
-  --bg-top: #f0f7f2;
-  --bg-band: #e1efe8;
-  --bg-card: #fafdfb;
-  --ink: #112f2c;
-  --ink-body: #1e423e;
-  --ink-muted: #4b6b67;
-  --accent: #a81c50;
-  --accent-soft: rgba(183, 31, 87, 0.12);
-  --border: rgba(17, 47, 44, 0.13);
-  --border-strong: rgba(17, 47, 44, 0.28);
-  --photo-shadow: 0 12px 28px rgba(17, 47, 44, 0.1);
-
-  --tag-1-bg: #c8e7d3; --tag-1-fg: #134629;
-  --tag-2-bg: #f2d2dd; --tag-2-fg: #7d133b;
-  --tag-3-bg: #c6e5e7; --tag-3-fg: #084c4f;
-  --tag-4-bg: #d2e0de; --tag-4-fg: #112f2c;
 }
 
 /* No. 279: Ecru (#C2AE93), Vinaceous Cinnamon (#EEA78C),
@@ -181,69 +120,6 @@
   --tag-4-bg: #e0d6c8; --tag-4-fg: #4a3e30;
 }
 
-/* No. 296: Sulpher Yellow (#F5ECC2), Ochraceous Salmon (#D8A37B),
-   Pale Raw Umber (#71502F), Slate Color (#34454C) */
-:root[data-wada="296"] {
-  --bg-top: #fbf8ec;
-  --bg-band: #f2e5d7;
-  --bg-card: #fefcf6;
-  --ink: #243137;
-  --ink-body: #34454c;
-  --ink-muted: #71502f;
-  --accent: #8f5626;
-  --accent-soft: rgba(216, 163, 123, 0.26);
-  --border: rgba(52, 69, 76, 0.13);
-  --border-strong: rgba(52, 69, 76, 0.28);
-  --photo-shadow: 0 12px 28px rgba(36, 49, 55, 0.1);
-
-  --tag-1-bg: #dce3e6; --tag-1-fg: #26353b;
-  --tag-2-bg: #f2dcc9; --tag-2-fg: #6e3e19;
-  --tag-3-bg: #e7ddd2; --tag-3-fg: #543b21;
-  --tag-4-bg: #f3ebc5; --tag-4-fg: #52491d;
-}
-
-/* No. 302: Nile Blue (#BCE4E5), Cream Yellow (#FDBF68),
-   Ecru (#C2AE93), Antwerp Blue (#007190) */
-:root[data-wada="302"] {
-  --bg-top: #f1f8f9;
-  --bg-band: #f6ead8;
-  --bg-card: #fafdfe;
-  --ink: #073e4f;
-  --ink-body: #144d5e;
-  --ink-muted: #5e6664;
-  --accent: #007190;
-  --accent-soft: rgba(0, 113, 144, 0.13);
-  --border: rgba(7, 62, 79, 0.13);
-  --border-strong: rgba(7, 62, 79, 0.28);
-  --photo-shadow: 0 12px 28px rgba(7, 62, 79, 0.1);
-
-  --tag-1-bg: #cbeaeb; --tag-1-fg: #05495c;
-  --tag-2-bg: #fae1bd; --tag-2-fg: #734709;
-  --tag-3-bg: #e5ddd0; --tag-3-fg: #4d4132;
-  --tag-4-bg: #cce3ea; --tag-4-fg: #00556d;
-}
-
-/* No. 310: Sulpher Yellow (#F5ECC2), Pinkish Cinnamon (#EEB480),
-   Olive (#837E31), Deep Slate Olive (#253122) */
-:root[data-wada="310"] {
-  --bg-top: #faf8eb;
-  --bg-band: #f3e8d4;
-  --bg-card: #fefcf6;
-  --ink: #253122;
-  --ink-body: #354331;
-  --ink-muted: #666344;
-  --accent: #9e5c23;
-  --accent-soft: rgba(238, 180, 128, 0.26);
-  --border: rgba(37, 49, 34, 0.13);
-  --border-strong: rgba(37, 49, 34, 0.28);
-  --photo-shadow: 0 12px 28px rgba(37, 49, 34, 0.1);
-
-  --tag-1-bg: #e5e4c9; --tag-1-fg: #474417;
-  --tag-2-bg: #f6e1cd; --tag-2-fg: #7a4213;
-  --tag-3-bg: #dce2d8; --tag-3-fg: #253122;
-  --tag-4-bg: #f2eac2; --tag-4-fg: #4d471c;
-}
-
 /* No. 321: Sulpher Yellow (#F5ECC2), Salvia Blue (#97ACC8),
    Light Brown Drab (#B59392), Deep Slate Olive (#253122) */
 :root[data-wada="321"] {
@@ -263,6 +139,134 @@
   --tag-2-bg: #eadada; --tag-2-fg: #664140;
   --tag-3-bg: #dfe4d8; --tag-3-fg: #253122;
   --tag-4-bg: #f3ebc3; --tag-4-fg: #4a4522;
+}
+
+/* ── 6 Dark-Ground (Sumi / Indigo / Pine) 4-Color Combinations ──────────── */
+
+/* No. 318: Light Brownish Olive (#806E4B), Blackish Olive (#42533E),
+   Dusky Green (#004F46), Deep Slate Green (#112F2C) */
+:root[data-wada="318"] {
+  --bg-top: #112f2c;
+  --bg-band: #173a36;
+  --bg-card: #1d4540;
+  --ink: #ece9dc;
+  --ink-body: #cbd5ce;
+  --ink-muted: #98aca3;
+  --accent: #c9b07c;
+  --accent-soft: rgba(201, 176, 124, 0.16);
+  --border: rgba(236, 233, 220, 0.13);
+  --border-strong: rgba(236, 233, 220, 0.28);
+  --photo-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+
+  --tag-1-bg: #234c44; --tag-1-fg: #a8e0d4;
+  --tag-2-bg: #3b3928; --tag-2-fg: #dfcc9f;
+  --tag-3-bg: #263f34; --tag-3-fg: #c5d6ce;
+  --tag-4-bg: #344736; --tag-4-fg: #d7e3cb;
+}
+
+/* No. 245: Carmine Red (#A62C37), Oil Green (#819238),
+   Slate Color (#34454C), Dark Tyrian Blue (#12354E) */
+:root[data-wada="245"] {
+  --bg-top: #0f283b;
+  --bg-band: #163347;
+  --bg-card: #1d3e54;
+  --ink: #ecf2f6;
+  --ink-body: #c6d5e0;
+  --ink-muted: #8fa6b8;
+  --accent: #e37d86;
+  --accent-soft: rgba(227, 125, 134, 0.16);
+  --border: rgba(236, 242, 246, 0.13);
+  --border-strong: rgba(236, 242, 246, 0.28);
+  --photo-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+
+  --tag-1-bg: #21455c; --tag-1-fg: #b6d8ee;
+  --tag-2-bg: #4b232b; --tag-2-fg: #f5b5bc;
+  --tag-3-bg: #334224; --tag-3-fg: #c8d88b;
+  --tag-4-bg: #283b45; --tag-4-fg: #cbd8e0;
+}
+
+/* No. 340: Peach Red (#F15A30), Sea Green (#00B49B),
+   Neutral Gray (#B6BFC1), Black (#111314) */
+:root[data-wada="340"] {
+  --bg-top: #111314;
+  --bg-band: #181c1e;
+  --bg-card: #202528;
+  --ink: #eef2f2;
+  --ink-body: #c5cdcf;
+  --ink-muted: #939ea1;
+  --accent: #f15a30;
+  --accent-soft: rgba(241, 90, 48, 0.16);
+  --border: rgba(238, 242, 242, 0.13);
+  --border-strong: rgba(238, 242, 242, 0.28);
+  --photo-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+
+  --tag-1-bg: #133d38; --tag-1-fg: #7ce3d3;
+  --tag-2-bg: #472219; --tag-2-fg: #f8ae99;
+  --tag-3-bg: #282e30; --tag-3-fg: #d1d9db;
+  --tag-4-bg: #1b3634; --tag-4-fg: #a8dfd7;
+}
+
+/* No. 255: Raw Sienna (#BB7125), Pyrite Yellow (#CAB356),
+   Calamine Blue (#78CDD0), Black (#111314) */
+:root[data-wada="255"] {
+  --bg-top: #111314;
+  --bg-band: #191d1f;
+  --bg-card: #22272a;
+  --ink: #f2efe6;
+  --ink-body: #ccc9bf;
+  --ink-muted: #9c998f;
+  --accent: #78cdd0;
+  --accent-soft: rgba(120, 205, 208, 0.16);
+  --border: rgba(242, 239, 230, 0.13);
+  --border-strong: rgba(242, 239, 230, 0.28);
+  --photo-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+
+  --tag-1-bg: #1b3b3d; --tag-1-fg: #99e3e6;
+  --tag-2-bg: #3d361c; --tag-2-fg: #e6d48a;
+  --tag-3-bg: #422b14; --tag-3-fg: #edb67e;
+  --tag-4-bg: #2a2f32; --tag-4-fg: #dad7ce;
+}
+
+/* No. 325: Eugenia Red | B (#DA525D), Naples Yellow (#FBE6A0),
+   Yellow Ocher (#E2B540), Deep Slate Green (#112F2C) */
+:root[data-wada="325"] {
+  --bg-top: #112f2c;
+  --bg-band: #173935;
+  --bg-card: #1d4440;
+  --ink: #faf3dc;
+  --ink-body: #d5ddd6;
+  --ink-muted: #9db0a8;
+  --accent: #e2b540;
+  --accent-soft: rgba(226, 181, 64, 0.17);
+  --border: rgba(250, 243, 220, 0.13);
+  --border-strong: rgba(250, 243, 220, 0.28);
+  --photo-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+
+  --tag-1-bg: #3f391d; --tag-1-fg: #fbe6a0;
+  --tag-2-bg: #4a2529; --tag-2-fg: #f5b1b7;
+  --tag-3-bg: #204944; --tag-3-fg: #b7dfd9;
+  --tag-4-bg: #3b3317; --tag-4-fg: #f0cf75;
+}
+
+/* No. 288: Yellow Orange (#F99D1B), Sepia (#644B1E),
+   Taupe Brown (#7A4456), Black (#111314) */
+:root[data-wada="288"] {
+  --bg-top: #131210;
+  --bg-band: #1c1915;
+  --bg-card: #25211c;
+  --ink: #f3ede3;
+  --ink-body: #cfc6b8;
+  --ink-muted: #9e9384;
+  --accent: #f99d1b;
+  --accent-soft: rgba(249, 157, 27, 0.16);
+  --border: rgba(243, 237, 227, 0.13);
+  --border-strong: rgba(243, 237, 227, 0.28);
+  --photo-shadow: 0 14px 32px rgba(0, 0, 0, 0.46);
+
+  --tag-1-bg: #423013; --tag-1-fg: #fac26e;
+  --tag-2-bg: #3d252d; --tag-2-fg: #e5b3c3;
+  --tag-3-bg: #332a1c; --tag-3-fg: #d9c39e;
+  --tag-4-bg: #2c2722; --tag-4-fg: #dfd6c9;
 }
 
 /* ── Reset & Base ────────────────────────────────────────────────────────── */
