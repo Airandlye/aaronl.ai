@@ -1,5 +1,6 @@
-/* Sanzo Wada 12-plate radial fan controller — defaults to No. 245 */
+/* Sanzo Wada 12-plate rotating radial dial controller — defaults to No. 245 centered */
 (function () {
+  var ORDER = ["339", "343", "243", "263", "279", "321", "318", "245", "340", "255", "325", "288"];
   var PLATES = {
     "339": "Light · Ochraceous Salmon · English Red · Light Glaucous Blue · Violet Blue",
     "343": "Light · Ivory Buff · Burnt Sienna · Deep Grayish Olive · Vandar Poel's Blue",
@@ -16,17 +17,54 @@
   };
 
   var root = document.documentElement;
-  var buttons = document.querySelectorAll(".wada-leaf[data-plate]");
+  var stage = document.getElementById("wada-dial-stage");
+  var rotor = document.getElementById("wada-rotor");
   var caption = document.getElementById("wada-caption");
+  if (!rotor) return;
 
-  function setPlate(plate, save) {
-    var key = PLATES[plate] ? plate : "245";
+  var baseButtons = Array.prototype.slice.call(rotor.querySelectorAll(".wada-leaf[data-plate]"));
+  baseButtons.forEach(function (btn, i) {
+    btn.style.setProperty("--i", String(i));
+    btn.setAttribute("data-spoke", String(i));
+  });
+
+  // Clone the 12 plates once (24 spokes * 15deg = 360deg) for seamless endless rotation
+  baseButtons.forEach(function (btn, i) {
+    var clone = btn.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.setAttribute("aria-hidden", "true");
+    clone.setAttribute("tabindex", "-1");
+    clone.style.setProperty("--i", String(i + 12));
+    clone.setAttribute("data-spoke", String(i + 12));
+    rotor.appendChild(clone);
+  });
+
+  var allSpokes = Array.prototype.slice.call(rotor.querySelectorAll(".wada-leaf[data-spoke]"));
+  var rotorDeg = 0;
+
+  function normDeg(d) {
+    var m = ((d + 180) % 360 + 360) % 360 - 180;
+    return m === -180 ? 180 : m;
+  }
+
+  function applyState(key, save) {
     root.setAttribute("data-wada", key);
-    buttons.forEach(function (btn) {
-      var active = btn.getAttribute("data-plate") === key;
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    rotor.style.setProperty("--rotor-deg", rotorDeg + "deg");
+
+    baseButtons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-plate") === key ? "true" : "false");
     });
-    if (caption) {
+
+    allSpokes.forEach(function (spoke, s) {
+      var world = Math.abs(normDeg((s - 7) * 15 + rotorDeg));
+      if (world < 7.5) {
+        spoke.setAttribute("data-center", "true");
+      } else {
+        spoke.removeAttribute("data-center");
+      }
+    });
+
+    if (caption && PLATES[key]) {
       caption.textContent = "No. " + key + " — " + PLATES[key];
     }
     if (save) {
@@ -36,12 +74,100 @@
     }
   }
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setPlate(btn.getAttribute("data-plate"), true);
+  function rotateToSpoke(s, animate, save) {
+    var world = normDeg((s - 7) * 15 + rotorDeg);
+    rotorDeg -= world;
+    var key = allSpokes[s].getAttribute("data-plate");
+    if (!animate) {
+      rotor.classList.add("no-anim");
+      applyState(key, save);
+      void rotor.offsetWidth;
+      rotor.classList.remove("no-anim");
+    } else {
+      applyState(key, save);
+    }
+  }
+
+  function rotateToPlateNearest(plate, animate, save) {
+    var key = PLATES[plate] ? plate : "245";
+    var idx = ORDER.indexOf(key);
+    if (idx === -1) idx = 7;
+    var w1 = Math.abs(normDeg((idx - 7) * 15 + rotorDeg));
+    var w2 = Math.abs(normDeg((idx + 5) * 15 + rotorDeg));
+    rotateToSpoke(w1 <= w2 ? idx : idx + 12, animate, save);
+  }
+
+  var suppressClick = false;
+
+  allSpokes.forEach(function (spoke, s) {
+    spoke.addEventListener("click", function (e) {
+      if (suppressClick) {
+        e.preventDefault();
+        return;
+      }
+      rotateToSpoke(s, true, true);
     });
   });
 
+  // Keyboard arrow navigation
+  rotor.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    var step = e.key === "ArrowRight" ? 1 : -1;
+    rotorDeg -= step * 15;
+    var notch = ((7 - Math.round(rotorDeg / 15)) % 12 + 12) % 12;
+    var key = ORDER[notch];
+    applyState(key, true);
+    if (baseButtons[notch]) baseButtons[notch].focus();
+  });
+
+  // Tactile drag / swipe-to-spin support
+  if (stage) {
+    var down = false;
+    var dragging = false;
+    var startX = 0;
+    var startDeg = 0;
+
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button && e.button !== 0) return;
+      down = true;
+      dragging = false;
+      startX = e.clientX;
+      startDeg = rotorDeg;
+    });
+
+    stage.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!dragging && Math.abs(dx) > 6) {
+        dragging = true;
+        suppressClick = true;
+        rotor.classList.add("is-dragging");
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (!dragging) return;
+      rotorDeg = startDeg + dx * 0.36;
+      var notch = ((7 - Math.round(rotorDeg / 15)) % 12 + 12) % 12;
+      applyState(ORDER[notch], false);
+    });
+
+    var endDrag = function (e) {
+      if (!down) return;
+      down = false;
+      if (!dragging) return;
+      dragging = false;
+      rotor.classList.remove("is-dragging");
+      try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+      rotorDeg = Math.round(rotorDeg / 15) * 15;
+      var notch = ((7 - Math.round(rotorDeg / 15)) % 12 + 12) % 12;
+      applyState(ORDER[notch], true);
+      setTimeout(function () { suppressClick = false; }, 60);
+    };
+
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+  }
+
   var initial = root.getAttribute("data-wada") || "245";
-  setPlate(initial, false);
+  rotateToPlateNearest(initial, false, false);
 })();

@@ -557,34 +557,73 @@ button:focus-visible {
 .wada-fan-stage {
   position: relative;
   width: 100%;
-  height: 118px;
+  max-width: 440px;
+  height: 136px;
+  margin: 0 auto;
   overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.wada-fan-stage:active {
+  cursor: grabbing;
+}
+
+.wada-dial-notch {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-top: 6px solid var(--accent);
+  z-index: 25;
+  pointer-events: none;
+}
+
+.wada-dial-rotor {
+  position: absolute;
+  left: 50%;
+  top: 237px;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--rotor-deg, 0deg));
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.wada-dial-rotor.is-dragging,
+.wada-dial-rotor.no-anim {
+  transition: none;
 }
 
 .wada-fan-arc {
   position: absolute;
   left: 50%;
-  top: 96px;
-  width: 260px;
-  height: 260px;
-  transform: translateX(-50%);
+  top: 237px;
+  width: 296px;
+  height: 296px;
+  margin-left: -148px;
+  margin-top: -148px;
   border-radius: 50%;
-  border-top: 1px solid var(--border);
+  border: 1px solid var(--border);
   pointer-events: none;
 }
 
 .wada-leaf {
-  --leaf-step: 6deg;
   --leaf-lift: 0px;
   --leaf-scale: 1;
   position: absolute;
-  left: 50%;
-  top: 20px;
-  width: 27px;
+  left: -14px;
+  top: -215px;
+  width: 28px;
   height: 58px;
-  margin-left: -13.5px;
-  transform-origin: 50% 270px;
-  transform: rotate(calc((var(--i) - 5.5) * var(--leaf-step)))
+  transform-origin: 14px 215px;
+  transform: rotate(calc((var(--i) - 7) * 15deg))
     translateY(var(--leaf-lift)) scale(var(--leaf-scale));
   border-radius: 5px;
   border: 1px solid var(--border);
@@ -594,7 +633,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  opacity: 0.84;
+  opacity: 0.82;
   z-index: 2;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
@@ -614,14 +653,15 @@ button:focus-visible {
 .wada-leaf:nth-child(12) { --i: 11; }
 
 .wada-leaf:hover {
-  --leaf-lift: -6px;
+  --leaf-lift: -4px;
   opacity: 1;
   border-color: var(--border-strong);
   z-index: 15;
 }
 
-.wada-leaf[aria-pressed="true"] {
-  --leaf-lift: -14px;
+.wada-leaf[data-center="true"],
+.wada-leaf[aria-pressed="true"]:not([data-spoke]) {
+  --leaf-lift: -10px;
   --leaf-scale: 1.07;
   opacity: 1;
   border: 2px solid var(--accent);
@@ -642,7 +682,8 @@ button:focus-visible {
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.wada-leaf[aria-pressed="true"] .wada-leaf-num {
+.wada-leaf[data-center="true"] .wada-leaf-num,
+.wada-leaf[aria-pressed="true"]:not([data-spoke]) .wada-leaf-num {
   background-color: var(--accent);
   color: var(--bg-top);
 }
@@ -691,7 +732,7 @@ button:focus-visible {
   }
 
   .hero-title {
-    font-size: 34px;
+    font-size: 36px;
   }
 
   .hero-photo-card img {
@@ -707,12 +748,29 @@ button:focus-visible {
 }
 
 @media (max-width: 520px) {
+  .wada-fan-stage {
+    height: 120px;
+  }
+
+  .wada-dial-rotor {
+    top: 200px;
+  }
+
+  .wada-fan-arc {
+    top: 200px;
+    width: 240px;
+    height: 240px;
+    margin-left: -120px;
+    margin-top: -120px;
+  }
+
   .wada-leaf {
-    --leaf-step: 5.2deg;
-    width: 22px;
+    left: -11.5px;
+    top: -180px;
+    width: 23px;
     height: 52px;
-    margin-left: -11px;
-    transform-origin: 50% 215px;
+    transform-origin: 11.5px 180px;
   }
 }
+
 
