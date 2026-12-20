@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-wada="255">
+<html lang="en" data-wada="245">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,13 +12,13 @@
   <meta property="og:description" content="Product manager at Waymo, helping cars perceive a little better. Previously Aurora, Labelbox, and Microsoft.">
   <meta property="og:url" content="https://aaronl.ai/">
   <link rel="canonical" href="https://aaronl.ai/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111314'/%3E%3Ctext x='16' y='21.5' font-family='Roboto,sans-serif' font-size='16' font-weight='700' fill='%2378cdd0' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f283b'/%3E%3Ctext x='16' y='21.5' font-family='Roboto,sans-serif' font-size='16' font-weight='700' fill='%23e37d86' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 
   <script>
     (function () {
       try {
         var allowed = ["339","343","243","263","279","321","318","245","340","255","325","288"];
-        var saved = localStorage.getItem("aaronl-wada");
+        var saved = localStorage.getItem("aaronl-wada-v2");
         if (saved && allowed.indexOf(saved) !== -1) {
           document.documentElement.setAttribute("data-wada", saved);
         }
@@ -146,77 +146,87 @@
     </div>
   </main>
 
-  <!-- Footer: 12 Curated Sanzo Wada 4-Color Combinations -->
+  <!-- Footer: Sanzo Wada Plate Selector (Radial Swatch Fan + Book Flip) -->
   <footer class="site-footer">
     <div class="container">
-      <div class="wada-picker" aria-label="Color palette selector">
+      <div class="wada-picker" aria-label="Sanzo Wada Plate Selector">
         <div class="wada-picker-header">
-          <span class="wada-picker-label">Palette &middot; Sanzo Wada</span>
-          <span class="wada-picker-caption" id="wada-caption">No. 255 &mdash; Dark &middot; Raw Sienna &middot; Pyrite Yellow &middot; Calamine Blue &middot; Black</span>
+          <div class="wada-picker-title-group">
+            <span class="wada-picker-label">Sanzo Wada Plate Selector</span>
+            <div class="wada-flip-box" role="group" aria-label="Flip through plates">
+              <button type="button" class="wada-flip-btn" id="wada-prev" aria-label="Previous plate">&lsaquo;</button>
+              <span class="wada-flip-count" id="wada-count">08/12</span>
+              <button type="button" class="wada-flip-btn" id="wada-next" aria-label="Next plate">&rsaquo;</button>
+            </div>
+          </div>
+          <span class="wada-picker-caption" id="wada-caption">No. 245 &mdash; Dark &middot; Carmine Red &middot; Oil Green &middot; Slate Color &middot; Dark Tyrian Blue</span>
         </div>
 
-        <div class="wada-grid" role="group" aria-label="Choose a Sanzo Wada 4-color combination">
-          <!-- Row 1: 6 Light (Washi) 4-Color Combinations -->
-          <button type="button" class="wada-option" id="wada-btn-339" data-plate="339" aria-pressed="false" title="No. 339 (Light): Ochraceous Salmon, English Red, Light Glaucous Blue, Violet Blue">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#d8a37b"></span><span style="background:#d96629"></span><span style="background:#a5c8d1"></span><span style="background:#40456a"></span></span>
-            <span>339</span>
-          </button>
+        <div class="wada-fan-stage">
+          <div role="group" aria-label="Choose a Sanzo Wada 4-color plate">
+            <!-- 6 Light (Washi) 4-Color Plates -->
+            <button type="button" class="wada-leaf" id="wada-btn-339" data-plate="339" aria-pressed="false" title="No. 339 (Light): Ochraceous Salmon, English Red, Light Glaucous Blue, Violet Blue">
+              <span class="wada-leaf-num">339</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#d8a37b"></span><span style="background:#d96629"></span><span style="background:#a5c8d1"></span><span style="background:#40456a"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-343" data-plate="343" aria-pressed="false" title="No. 343 (Light): Ivory Buff, Burnt Sienna, Deep Grayish Olive, Vandar Poel's Blue">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#ebd3a2"></span><span style="background:#ae5224"></span><span style="background:#635a3a"></span><span style="background:#064f6e"></span></span>
-            <span>343</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-343" data-plate="343" aria-pressed="false" title="No. 343 (Light): Ivory Buff, Burnt Sienna, Deep Grayish Olive, Vandar Poel's Blue">
+              <span class="wada-leaf-num">343</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#ebd3a2"></span><span style="background:#ae5224"></span><span style="background:#635a3a"></span><span style="background:#064f6e"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-243" data-plate="243" aria-pressed="false" title="No. 243 (Light): Ivory Buff, Raw Sienna, Olive Green, Slate Color">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#ebd3a2"></span><span style="background:#bb7125"></span><span style="background:#6b7140"></span><span style="background:#34454c"></span></span>
-            <span>243</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-243" data-plate="243" aria-pressed="false" title="No. 243 (Light): Ivory Buff, Raw Sienna, Olive Green, Slate Color">
+              <span class="wada-leaf-num">243</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#ebd3a2"></span><span style="background:#bb7125"></span><span style="background:#6b7140"></span><span style="background:#34454c"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-263" data-plate="263" aria-pressed="false" title="No. 263 (Light): Turquoise Green, Pinkish Cinnamon, Burnt Sienna, Slate Color">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#b5decc"></span><span style="background:#eeb480"></span><span style="background:#ae5224"></span><span style="background:#34454c"></span></span>
-            <span>263</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-263" data-plate="263" aria-pressed="false" title="No. 263 (Light): Turquoise Green, Pinkish Cinnamon, Burnt Sienna, Slate Color">
+              <span class="wada-leaf-num">263</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#b5decc"></span><span style="background:#eeb480"></span><span style="background:#ae5224"></span><span style="background:#34454c"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-279" data-plate="279" aria-pressed="false" title="No. 279 (Light): Ecru, Vinaceous Cinnamon, Raw Sienna, Dark Tyrian Blue">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#c2ae93"></span><span style="background:#eea78c"></span><span style="background:#bb7125"></span><span style="background:#12354e"></span></span>
-            <span>279</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-279" data-plate="279" aria-pressed="false" title="No. 279 (Light): Ecru, Vinaceous Cinnamon, Raw Sienna, Dark Tyrian Blue">
+              <span class="wada-leaf-num">279</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#c2ae93"></span><span style="background:#eea78c"></span><span style="background:#bb7125"></span><span style="background:#12354e"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-321" data-plate="321" aria-pressed="false" title="No. 321 (Light): Sulpher Yellow, Salvia Blue, Light Brown Drab, Deep Slate Olive">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#f5ecc2"></span><span style="background:#97acc8"></span><span style="background:#b59392"></span><span style="background:#253122"></span></span>
-            <span>321</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-321" data-plate="321" aria-pressed="false" title="No. 321 (Light): Sulpher Yellow, Salvia Blue, Light Brown Drab, Deep Slate Olive">
+              <span class="wada-leaf-num">321</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#f5ecc2"></span><span style="background:#97acc8"></span><span style="background:#b59392"></span><span style="background:#253122"></span></span>
+            </button>
 
-          <!-- Row 2: 6 Dark (Sumi / Indigo / Pine) 4-Color Combinations -->
-          <button type="button" class="wada-option" id="wada-btn-318" data-plate="318" aria-pressed="false" title="No. 318 (Dark): Light Brownish Olive, Blackish Olive, Dusky Green, Deep Slate Green">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#806e4b"></span><span style="background:#42533e"></span><span style="background:#004f46"></span><span style="background:#112f2c"></span></span>
-            <span>318</span>
-          </button>
+            <!-- 6 Dark (Sumi / Indigo / Pine) 4-Color Plates — Default No. 245 Selected -->
+            <button type="button" class="wada-leaf" id="wada-btn-318" data-plate="318" aria-pressed="false" title="No. 318 (Dark): Light Brownish Olive, Blackish Olive, Dusky Green, Deep Slate Green">
+              <span class="wada-leaf-num">318</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#806e4b"></span><span style="background:#42533e"></span><span style="background:#004f46"></span><span style="background:#112f2c"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-245" data-plate="245" aria-pressed="false" title="No. 245 (Dark): Carmine Red, Oil Green, Slate Color, Dark Tyrian Blue">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#a62c37"></span><span style="background:#819238"></span><span style="background:#34454c"></span><span style="background:#12354e"></span></span>
-            <span>245</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-245" data-plate="245" aria-pressed="true" title="No. 245 (Dark): Carmine Red, Oil Green, Slate Color, Dark Tyrian Blue">
+              <span class="wada-leaf-num">245</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#a62c37"></span><span style="background:#819238"></span><span style="background:#34454c"></span><span style="background:#12354e"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-340" data-plate="340" aria-pressed="false" title="No. 340 (Dark): Peach Red, Sea Green, Neutral Gray, Black">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#f15a30"></span><span style="background:#00b49b"></span><span style="background:#b6bfc1"></span><span style="background:#111314"></span></span>
-            <span>340</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-340" data-plate="340" aria-pressed="false" title="No. 340 (Dark): Peach Red, Sea Green, Neutral Gray, Black">
+              <span class="wada-leaf-num">340</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#f15a30"></span><span style="background:#00b49b"></span><span style="background:#b6bfc1"></span><span style="background:#111314"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-255" data-plate="255" aria-pressed="true" title="No. 255 (Dark): Raw Sienna, Pyrite Yellow, Calamine Blue, Black">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#bb7125"></span><span style="background:#cab356"></span><span style="background:#78cdd0"></span><span style="background:#111314"></span></span>
-            <span>255</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-255" data-plate="255" aria-pressed="false" title="No. 255 (Dark): Raw Sienna, Pyrite Yellow, Calamine Blue, Black">
+              <span class="wada-leaf-num">255</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#bb7125"></span><span style="background:#cab356"></span><span style="background:#78cdd0"></span><span style="background:#111314"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-325" data-plate="325" aria-pressed="false" title="No. 325 (Dark): Eugenia Red, Naples Yellow, Yellow Ocher, Deep Slate Green">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#da525d"></span><span style="background:#fbe6a0"></span><span style="background:#e2b540"></span><span style="background:#112f2c"></span></span>
-            <span>325</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-325" data-plate="325" aria-pressed="false" title="No. 325 (Dark): Eugenia Red, Naples Yellow, Yellow Ocher, Deep Slate Green">
+              <span class="wada-leaf-num">325</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#da525d"></span><span style="background:#fbe6a0"></span><span style="background:#e2b540"></span><span style="background:#112f2c"></span></span>
+            </button>
 
-          <button type="button" class="wada-option" id="wada-btn-288" data-plate="288" aria-pressed="false" title="No. 288 (Dark): Yellow Orange, Sepia, Taupe Brown, Black">
-            <span class="wada-bars" aria-hidden="true"><span style="background:#f99d1b"></span><span style="background:#644b1e"></span><span style="background:#7a4456"></span><span style="background:#111314"></span></span>
-            <span>288</span>
-          </button>
+            <button type="button" class="wada-leaf" id="wada-btn-288" data-plate="288" aria-pressed="false" title="No. 288 (Dark): Yellow Orange, Sepia, Taupe Brown, Black">
+              <span class="wada-leaf-num">288</span>
+              <span class="wada-leaf-swatches" aria-hidden="true"><span style="background:#f99d1b"></span><span style="background:#644b1e"></span><span style="background:#7a4456"></span><span style="background:#111314"></span></span>
+            </button>
+          </div>
+          <div class="wada-fan-arc" aria-hidden="true"></div>
         </div>
       </div>
 

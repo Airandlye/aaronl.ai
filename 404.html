@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-wada="255">
+<html lang="en" data-wada="245">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
     (function () {
       try {
         var allowed = ["339","343","243","263","279","321","318","245","340","255","325","288"];
-        var saved = localStorage.getItem("aaronl-wada");
+        var saved = localStorage.getItem("aaronl-wada-v2");
         if (saved && allowed.indexOf(saved) !== -1) {
           document.documentElement.setAttribute("data-wada", saved);
         }

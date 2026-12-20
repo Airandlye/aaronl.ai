@@ -1,8 +1,8 @@
 /* ==========================================================================
    aaronl.ai — Sanzo Wada 12-Plate Editorial Design System
-   Default plate: Combination #255 (Raw Sienna, Pyrite Yellow,
-   Calamine Blue, Black). Visitors can switch among 12 authentic 4-color
-   combinations from "A Dictionary of Color Combinations" (1933–34) in the footer.
+   Default plate: Combination #245 (Carmine Red, Oil Green,
+   Slate Color, Dark Tyrian Blue). Visitors can switch among 12 authentic
+   4-color combinations from "A Dictionary of Color Combinations" (1933–34) in the footer.
    ========================================================================== */
 
 :root {
@@ -164,8 +164,9 @@
   --tag-4-bg: #344736; --tag-4-fg: #d7e3cb;
 }
 
-/* No. 245: Carmine Red (#A62C37), Oil Green (#819238),
+/* Default — No. 245: Carmine Red (#A62C37), Oil Green (#819238),
    Slate Color (#34454C), Dark Tyrian Blue (#12354E) */
+:root,
 :root[data-wada="245"] {
   --bg-top: #0f283b;
   --bg-band: #163347;
@@ -206,9 +207,8 @@
   --tag-4-bg: #1b3634; --tag-4-fg: #a8dfd7;
 }
 
-/* Default — No. 255: Raw Sienna (#BB7125), Pyrite Yellow (#CAB356),
+/* No. 255: Raw Sienna (#BB7125), Pyrite Yellow (#CAB356),
    Calamine Blue (#78CDD0), Black (#111314) */
-:root,
 :root[data-wada="255"] {
   --bg-top: #111314;
   --bg-band: #191d1f;
@@ -506,7 +506,7 @@ button:focus-visible {
   font-size: 15.5px;
 }
 
-/* ── Footer with 12-Option Sanzo Wada 4-Color Selector ───────────────────── */
+/* ── Footer: Sanzo Wada Plate Selector (Radial Swatch Fan + Book Flip) ───── */
 .site-footer {
   background-color: var(--bg-band);
   border-top: 1px solid var(--border);
@@ -516,16 +516,22 @@ button:focus-visible {
 }
 
 .wada-picker {
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .wada-picker-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 12px;
+  gap: 10px 16px;
+  margin-bottom: 8px;
+}
+
+.wada-picker-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .wada-picker-label {
@@ -537,65 +543,155 @@ button:focus-visible {
   color: var(--ink-muted);
 }
 
+.wada-flip-box {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  overflow: hidden;
+}
+
+.wada-flip-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wada-flip-btn:hover {
+  background-color: var(--accent-soft);
+}
+
+.wada-flip-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  padding: 3px 7px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
 .wada-picker-caption {
   font-size: 12.5px;
   color: var(--ink-muted);
 }
 
-.wada-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.wada-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background-color: transparent;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease,
-    color 0.16s ease, transform 0.16s ease;
-}
-
-.wada-option:hover {
-  background-color: var(--bg-card);
-  border-color: var(--border-strong);
-  color: var(--ink);
-  transform: translateY(-1px);
-}
-
-.wada-option[aria-pressed="true"] {
-  background-color: var(--bg-card);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-  color: var(--ink);
-}
-
-.wada-bars {
-  display: inline-flex;
-  border-radius: 3px;
+.wada-fan-stage {
+  position: relative;
+  width: 100%;
+  height: 122px;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  flex-shrink: 0;
 }
 
-.wada-bars span {
-  width: 8px;
-  height: 13px;
+.wada-fan-arc {
+  position: absolute;
+  left: 50%;
+  top: 96px;
+  width: 260px;
+  height: 260px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border-top: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.wada-leaf {
+  --leaf-step: 6deg;
+  --leaf-lift: 0px;
+  --leaf-scale: 1;
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 27px;
+  height: 58px;
+  margin-left: -13.5px;
+  transform-origin: 50% 270px;
+  transform: rotate(calc((var(--i) - 5.5) * var(--leaf-step)))
+    translateY(var(--leaf-lift)) scale(var(--leaf-scale));
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  opacity: 0.84;
+  z-index: 2;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.wada-leaf:nth-child(1)  { --i: 0; }
+.wada-leaf:nth-child(2)  { --i: 1; }
+.wada-leaf:nth-child(3)  { --i: 2; }
+.wada-leaf:nth-child(4)  { --i: 3; }
+.wada-leaf:nth-child(5)  { --i: 4; }
+.wada-leaf:nth-child(6)  { --i: 5; }
+.wada-leaf:nth-child(7)  { --i: 6; }
+.wada-leaf:nth-child(8)  { --i: 7; }
+.wada-leaf:nth-child(9)  { --i: 8; }
+.wada-leaf:nth-child(10) { --i: 9; }
+.wada-leaf:nth-child(11) { --i: 10; }
+.wada-leaf:nth-child(12) { --i: 11; }
+
+.wada-leaf:hover {
+  --leaf-lift: -6px;
+  opacity: 1;
+  border-color: var(--border-strong);
+  z-index: 15;
+}
+
+.wada-leaf[aria-pressed="true"] {
+  --leaf-lift: -14px;
+  --leaf-scale: 1.07;
+  opacity: 1;
+  border: 2px solid var(--accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+  z-index: 20;
+}
+
+.wada-leaf-num {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 0 3px;
+  background-color: var(--bg-card);
+  color: var(--ink);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.wada-leaf[aria-pressed="true"] .wada-leaf-num {
+  background-color: var(--accent);
+  color: var(--bg-top);
+}
+
+.wada-leaf-swatches {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.wada-leaf-swatches span {
+  flex: 1;
+  width: 100%;
   display: block;
 }
 
 .site-footer-meta {
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -638,8 +734,15 @@ button:focus-visible {
     gap: 10px;
     padding: 18px 0;
   }
+}
 
-  .wada-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 520px) {
+  .wada-leaf {
+    --leaf-step: 5.2deg;
+    width: 22px;
+    height: 52px;
+    margin-left: -11px;
+    transform-origin: 50% 215px;
   }
 }
+
