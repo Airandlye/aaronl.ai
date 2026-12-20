@@ -1,32 +1,38 @@
 /* ==========================================================================
-   aaronl.ai — Original Editorial Color-Blocked Design System
-   Default palette: "Puget Sound & Cedar" (Warm Linen, Sage Stone, Deep Pine,
-   and Terracotta Rust). Clean left-aligned Roboto typography.
+   aaronl.ai — Sanzo Wada Editorial Design System
+   Palettes drawn from Sanzo Wada's "A Dictionary of Color Combinations" (1933–34).
+   Default plate: Combination #343 (Ivory Buff, Burnt Sienna, Deep Grayish Olive,
+   Vandar Poel's Blue). Switchable via data-wada="343" | "321" | "279" | "263".
    ========================================================================== */
 
-:root {
-  /* Palette 1 (Default): Puget Sound & Cedar */
-  --bg-top: #f5f2eb;
-  --bg-band: #eaece6;
-  --bg-card: #fbfaf7;
-  --ink: #172824;
-  --ink-body: #2c3d39;
-  --ink-muted: #5c6e69;
-  --accent: #b85d3b;
-  --accent-soft: rgba(184, 93, 59, 0.12);
-  --border: rgba(23, 40, 36, 0.11);
-  --border-strong: rgba(23, 40, 36, 0.22);
-  --photo-shadow: 0 12px 30px rgba(23, 40, 36, 0.1);
+:root,
+:root[data-wada="343"] {
+  /* Sanzo Wada Combination #343 */
+  --wada-1: #ebd3a2; /* Ivory Buff */
+  --wada-2: #ae5224; /* Burnt Sienna */
+  --wada-3: #635a3a; /* Deep Grayish Olive */
+  --wada-4: #064f6e; /* Vandar Poel's Blue */
 
-  /* Tonal category pills */
-  --tag-1-bg: #dce6e0;
-  --tag-1-fg: #21453b;
-  --tag-2-bg: #efe0d6;
-  --tag-2-fg: #7c3b23;
-  --tag-3-bg: #dde4ec;
-  --tag-3-fg: #29445c;
-  --tag-4-bg: #ebe5d3;
-  --tag-4-fg: #5c4b1e;
+  --bg-top: #faf5e8;
+  --bg-band: #f2e6c9;
+  --bg-card: #fdfbf4;
+  --ink: #063b52;
+  --ink-body: #184357;
+  --ink-muted: #635a3a;
+  --accent: #ae5224;
+  --accent-soft: rgba(174, 82, 36, 0.12);
+  --border: rgba(6, 79, 110, 0.13);
+  --border-strong: rgba(6, 79, 110, 0.26);
+  --photo-shadow: 0 12px 28px rgba(6, 59, 82, 0.1);
+
+  --tag-1-bg: #d7e6ed;
+  --tag-1-fg: #064f6e;
+  --tag-2-bg: #f1dcd0;
+  --tag-2-fg: #8c3d16;
+  --tag-3-bg: #e5e0ce;
+  --tag-3-fg: #4f472c;
+  --tag-4-bg: #ebd3a2;
+  --tag-4-fg: #4d3914;
 
   --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Helvetica, Arial, sans-serif;
@@ -35,27 +41,121 @@
   --measure: 760px;
 }
 
-:root[data-theme="dark"] {
-  --bg-top: #141f1d;
-  --bg-band: #1a2825;
-  --bg-card: #20302c;
-  --ink: #edf2ef;
-  --ink-body: #cad5d0;
-  --ink-muted: #8ca099;
-  --accent: #e08b6b;
-  --accent-soft: rgba(224, 139, 107, 0.15);
-  --border: rgba(237, 242, 239, 0.11);
-  --border-strong: rgba(237, 242, 239, 0.24);
-  --photo-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+/* Sanzo Wada Combination #321:
+   Sulpher Yellow (#F5ECC2), Salvia Blue (#97ACC8),
+   Light Brown Drab (#B59392), Deep Slate Olive (#253122) */
+:root[data-wada="321"] {
+  --wada-1: #f5ecc2;
+  --wada-2: #97acc8;
+  --wada-3: #b59392;
+  --wada-4: #253122;
 
-  --tag-1-bg: #223b34;
-  --tag-1-fg: #a9decb;
-  --tag-2-bg: #452a21;
-  --tag-2-fg: #f3bfb0;
-  --tag-3-bg: #223545;
-  --tag-3-fg: #b4d4f0;
-  --tag-4-bg: #3d3622;
-  --tag-4-fg: #ebd9a0;
+  --bg-top: #faf7e8;
+  --bg-band: #f1ebd0;
+  --bg-card: #fdfcf5;
+  --ink: #253122;
+  --ink-body: #33402f;
+  --ink-muted: #665d58;
+  --accent: #7d5958;
+  --accent-soft: rgba(181, 147, 146, 0.22);
+  --border: rgba(37, 49, 34, 0.13);
+  --border-strong: rgba(37, 49, 34, 0.26);
+  --photo-shadow: 0 12px 28px rgba(37, 49, 34, 0.1);
+
+  --tag-1-bg: #dce4ef;
+  --tag-1-fg: #2b4261;
+  --tag-2-bg: #eadada;
+  --tag-2-fg: #664241;
+  --tag-3-bg: #dfe4d8;
+  --tag-3-fg: #253122;
+  --tag-4-bg: #f5ecc2;
+  --tag-4-fg: #4a4523;
+}
+
+/* Sanzo Wada Combination #279:
+   Ecru (#C2AE93), Vinaceous Cinnamon (#EEA78C),
+   Raw Sienna (#BB7125), Dark Tyrian Blue (#12354E) */
+:root[data-wada="279"] {
+  --wada-1: #c2ae93;
+  --wada-2: #eea78c;
+  --wada-3: #bb7125;
+  --wada-4: #12354e;
+
+  --bg-top: #f7f3ec;
+  --bg-band: #ebe2d5;
+  --bg-card: #fcfaf6;
+  --ink: #12354e;
+  --ink-body: #214159;
+  --ink-muted: #6b5d4d;
+  --accent: #bb7125;
+  --accent-soft: rgba(238, 167, 140, 0.26);
+  --border: rgba(18, 53, 78, 0.13);
+  --border-strong: rgba(18, 53, 78, 0.26);
+  --photo-shadow: 0 12px 28px rgba(18, 53, 78, 0.1);
+
+  --tag-1-bg: #d9e3ec;
+  --tag-1-fg: #12354e;
+  --tag-2-bg: #f6dfd6;
+  --tag-2-fg: #823c24;
+  --tag-3-bg: #f0e1cc;
+  --tag-3-fg: #7a4710;
+  --tag-4-bg: #dfd5c7;
+  --tag-4-fg: #4a3e30;
+}
+
+/* Sanzo Wada Combination #263:
+   Turquoise Green (#B5DECC), Pinkish Cinnamon (#EEB480),
+   Burnt Sienna (#AE5224), Slate Color (#34454C) */
+:root[data-wada="263"] {
+  --wada-1: #b5decc;
+  --wada-2: #eeb480;
+  --wada-3: #ae5224;
+  --wada-4: #34454c;
+
+  --bg-top: #f3f8f5;
+  --bg-band: #e3f0ea;
+  --bg-card: #fbfdfc;
+  --ink: #243238;
+  --ink-body: #34454c;
+  --ink-muted: #5a6c73;
+  --accent: #ae5224;
+  --accent-soft: rgba(238, 180, 128, 0.26);
+  --border: rgba(52, 69, 76, 0.13);
+  --border-strong: rgba(52, 69, 76, 0.26);
+  --photo-shadow: 0 12px 28px rgba(36, 50, 56, 0.1);
+
+  --tag-1-bg: #cce8dc;
+  --tag-1-fg: #1d4a39;
+  --tag-2-bg: #f6e2cf;
+  --tag-2-fg: #853c16;
+  --tag-3-bg: #dce4e7;
+  --tag-3-fg: #2b3b42;
+  --tag-4-bg: #f3d7bd;
+  --tag-4-fg: #6b3c16;
+}
+
+/* Evening Dark Mode Adaptation (preserving Wada #343 pigments) */
+:root[data-theme="dark"] {
+  --bg-top: #0d212c;
+  --bg-band: #122a38;
+  --bg-card: #173342;
+  --ink: #f5eedc;
+  --ink-body: #d5dfdc;
+  --ink-muted: #a6b4ad;
+  --accent: #e39568;
+  --accent-soft: rgba(227, 149, 104, 0.16);
+  --border: rgba(235, 211, 162, 0.14);
+  --border-strong: rgba(235, 211, 162, 0.28);
+  --photo-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+
+  --tag-1-bg: #183d52;
+  --tag-1-fg: #b9deef;
+  --tag-2-bg: #4a2818;
+  --tag-2-fg: #f5c3a8;
+  --tag-3-bg: #363322;
+  --tag-3-fg: #dfd6b2;
+  --tag-4-bg: #473b22;
+  --tag-4-fg: #ebd3a2;
 }
 
 /* ── Reset & Base ────────────────────────────────────────────────────────── */
@@ -97,7 +197,6 @@ body {
   padding: 0 28px;
 }
 
-/* Crisp colored underline links (editorial, not heavy highlight boxes) */
 .prose-link {
   color: var(--ink);
   font-weight: 500;
@@ -218,7 +317,6 @@ a:focus-visible {
   font-weight: 500;
 }
 
-/* Clean Pill / Inline Action Row */
 .contact-row {
   display: flex;
   flex-wrap: wrap;
@@ -254,7 +352,6 @@ a:focus-visible {
   flex-shrink: 0;
 }
 
-/* Clean Framed Photo (Original matted card look — no rotated diamond clone) */
 .hero-photo-col {
   flex-shrink: 0;
   padding-top: 6px;
@@ -276,7 +373,7 @@ a:focus-visible {
   display: block;
 }
 
-/* ── Contrasting Work Band (Left-aligned editorial 2-column rows) ────────── */
+/* ── Contrasting Work Band ───────────────────────────────────────────────── */
 .work-band {
   background-color: var(--bg-band);
   border-top: 1px solid var(--border);
@@ -363,7 +460,7 @@ a:focus-visible {
   font-size: 15.5px;
 }
 
-/* ── Footer ──────────────────────────────────────────────────────────────── */
+/* ── Footer with Sanzo Wada 4-Pigment Colophon Swatch ────────────────────── */
 .site-footer {
   background-color: var(--bg-band);
   border-top: 1px solid var(--border);
@@ -377,6 +474,20 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.wada-colophon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wada-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  display: inline-block;
 }
 
 .site-footer a {
