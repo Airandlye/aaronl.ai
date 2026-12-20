@@ -24,5 +24,5 @@ Personal website for Aaron Lai — static HTML, CSS, and lightweight JS designed
      - `185.199.109.153`
      - `185.199.110.153`
      - `185.199.111.153`
-   - Add one `CNAME` record with **Host** `www` pointing to `<your-github-username>.github.io`.
+   - Add one `CNAME` record with **Host** `www` pointing to `airandlye.github.io`.
 4. Once DNS propagates (~10–30 minutes), check **Enforce HTTPS** in GitHub Pages settings.
