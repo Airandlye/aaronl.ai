@@ -1,4 +1,4 @@
-/* Sanzo Wada 12-plate theme controller (6 Light + 6 Dark) — defaults to No. 339 */
+/* Sanzo Wada 12-plate theme controller (6 Light + 6 Dark) — defaults to No. 255 */
 (function () {
   var PLATES = {
     "339": "Light · Ochraceous Salmon · English Red · Light Glaucous Blue · Violet Blue",
@@ -20,7 +20,7 @@
   var caption = document.getElementById("wada-caption");
 
   function setPlate(plate, save) {
-    var key = PLATES[plate] ? plate : "339";
+    var key = PLATES[plate] ? plate : "255";
     root.setAttribute("data-wada", key);
     buttons.forEach(function (btn) {
       var active = btn.getAttribute("data-plate") === key;
@@ -42,6 +42,6 @@
     });
   });
 
-  var initial = root.getAttribute("data-wada") || "339";
+  var initial = root.getAttribute("data-wada") || "255";
   setPlate(initial, false);
 })();

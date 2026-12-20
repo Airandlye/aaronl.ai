@@ -1,15 +1,23 @@
 /* ==========================================================================
    aaronl.ai — Sanzo Wada 12-Plate Editorial Design System
-   Default plate: Combination #339 (Ochraceous Salmon, English Red,
-   Light Glaucous Blue, Violet Blue). Visitors can switch among 12 authentic
-   4-color combinations from "A Dictionary of Color Combinations" (1933–34)
-   in the footer.
+   Default plate: Combination #255 (Raw Sienna, Pyrite Yellow,
+   Calamine Blue, Black). Visitors can switch among 12 authentic 4-color
+   combinations from "A Dictionary of Color Combinations" (1933–34) in the footer.
    ========================================================================== */
 
-:root,
+:root {
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    monospace;
+  --measure: 760px;
+}
+
+/* ── 6 Light-Ground (Washi) 4-Color Combinations ────────────────────────── */
+
+/* No. 339: Ochraceous Salmon (#D8A37B), English Red (#D96629),
+   Light Glaucous Blue (#A5C8D1), Violet Blue (#40456A) */
 :root[data-wada="339"] {
-  /* No. 339: Ochraceous Salmon (#D8A37B), English Red (#D96629),
-     Light Glaucous Blue (#A5C8D1), Violet Blue (#40456A) */
   --bg-top: #eef4f6;
   --bg-band: #f3e6da;
   --bg-card: #fafcfd;
@@ -26,15 +34,7 @@
   --tag-2-bg: #f3dac7; --tag-2-fg: #7d3a14;
   --tag-3-bg: #dcdde9; --tag-3-fg: #2c3154;
   --tag-4-bg: #f5d3c0; --tag-4-fg: #8c360c;
-
-  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Helvetica, Arial, sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
-    monospace;
-  --measure: 760px;
 }
-
-/* ── 6 Light-Ground (Washi) 4-Color Combinations ────────────────────────── */
 
 /* No. 343: Ivory Buff (#EBD3A2), Burnt Sienna (#AE5224),
    Deep Grayish Olive (#635A3A), Vandar Poel's Blue (#064F6E) */
@@ -206,8 +206,9 @@
   --tag-4-bg: #1b3634; --tag-4-fg: #a8dfd7;
 }
 
-/* No. 255: Raw Sienna (#BB7125), Pyrite Yellow (#CAB356),
+/* Default — No. 255: Raw Sienna (#BB7125), Pyrite Yellow (#CAB356),
    Calamine Blue (#78CDD0), Black (#111314) */
+:root,
 :root[data-wada="255"] {
   --bg-top: #111314;
   --bg-band: #191d1f;

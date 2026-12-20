@@ -4,8 +4,8 @@ Personal website for Aaron Lai — static HTML, CSS, and lightweight JS designed
 
 ## Structure
 
-- `index.html` — Homepage (Hero bio, cropped headshot, Selected Work, and 12-option Sanzo Wada footer palette picker)
-- `styles.css` — Roboto + Roboto Mono typography and 12 curated 4-color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (defaulting to **No. 339**)
+- `index.html` — Homepage (Hero bio, cropped headshot, Experience, and 12-option Sanzo Wada footer palette picker)
+- `styles.css` — Roboto + Roboto Mono typography and 12 curated 4-color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (defaulting to **No. 255**)
 - `theme.js` — Switches among the 12 Sanzo Wada 4-color combinations and saves visitor selection in `localStorage`
 - `assets/photo.jpg` — Headshot cropped cleanly to remove edge whitespace
 - `CNAME` — Binds `aaronl.ai` on GitHub Pages
