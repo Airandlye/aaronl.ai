@@ -17,7 +17,7 @@
   --underline-hover: #141413;
   --photo-shadow: 0 8px 24px rgba(20, 20, 19, 0.06);
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
     monospace;
@@ -75,7 +75,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.68;
-  letter-spacing: -0.006em;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -114,8 +114,8 @@ main.container {
 
 .site-brand {
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   color: var(--ink);
   text-decoration: none;
 }
@@ -216,9 +216,9 @@ a:focus-visible {
 
 .hero h1 {
   font-size: 30px;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin-bottom: 18px;
 }
@@ -235,7 +235,7 @@ a:focus-visible {
 
 .bio strong {
   color: var(--ink);
-  font-weight: 560;
+  font-weight: 500;
 }
 
 /* Editorial monochrome links */
@@ -320,7 +320,7 @@ a:focus-visible {
 
 .section-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -398,9 +398,9 @@ a:focus-visible {
 
 .article-header h1 {
   font-size: 28px;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin-bottom: 10px;
 }
@@ -418,8 +418,8 @@ a:focus-visible {
 
 .article-body h2 {
   font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.018em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--ink);
   margin: 32px 0 12px;
 }
