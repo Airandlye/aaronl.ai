@@ -390,8 +390,12 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
-.hero-bio em {
-  font-style: italic;
+em,
+i,
+.hero-bio em,
+.bio-italic {
+  font-style: italic !important;
+  font-synthesis: style;
 }
 
 .contact-row {
@@ -558,7 +562,7 @@ button:focus-visible {
   position: relative;
   width: 100%;
   max-width: 440px;
-  height: 136px;
+  height: 146px;
   margin: 0 auto;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
@@ -574,21 +578,20 @@ button:focus-visible {
 .wada-dial-notch {
   position: absolute;
   left: 50%;
-  top: 2px;
+  top: 1px;
   transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 4.5px solid transparent;
-  border-right: 4.5px solid transparent;
-  border-top: 6px solid var(--accent);
+  width: 10px;
+  height: 6px;
+  color: var(--accent);
   z-index: 25;
   pointer-events: none;
+  display: block;
 }
 
 .wada-dial-rotor {
   position: absolute;
   left: 50%;
-  top: 237px;
+  top: 245px;
   width: 0;
   height: 0;
   transform: rotate(var(--rotor-deg, 0deg));
@@ -604,7 +607,7 @@ button:focus-visible {
 .wada-fan-arc {
   position: absolute;
   left: 50%;
-  top: 237px;
+  top: 245px;
   width: 296px;
   height: 296px;
   margin-left: -148px;
@@ -616,7 +619,6 @@ button:focus-visible {
 
 .wada-leaf {
   --leaf-lift: 0px;
-  --leaf-scale: 1;
   position: absolute;
   left: -14px;
   top: -215px;
@@ -624,7 +626,7 @@ button:focus-visible {
   height: 58px;
   transform-origin: 14px 215px;
   transform: rotate(calc((var(--i) - 7) * 15deg))
-    translateY(var(--leaf-lift)) scale(var(--leaf-scale));
+    translateY(var(--leaf-lift));
   border-radius: 5px;
   border: 1px solid var(--border);
   background-color: var(--bg-card);
@@ -662,7 +664,6 @@ button:focus-visible {
 .wada-leaf[data-center="true"],
 .wada-leaf[aria-pressed="true"]:not([data-spoke]) {
   --leaf-lift: -10px;
-  --leaf-scale: 1.07;
   opacity: 1;
   border: 2px solid var(--accent);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
@@ -749,15 +750,15 @@ button:focus-visible {
 
 @media (max-width: 520px) {
   .wada-fan-stage {
-    height: 120px;
+    height: 130px;
   }
 
   .wada-dial-rotor {
-    top: 200px;
+    top: 209px;
   }
 
   .wada-fan-arc {
-    top: 200px;
+    top: 209px;
     width: 240px;
     height: 240px;
     margin-left: -120px;
