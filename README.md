@@ -4,12 +4,10 @@ Personal website for Aaron Lai — static HTML & CSS designed for GitHub Pages.
 
 ## Structure
 
-- `index.html` — Homepage (Bio, contact links, and Writing index)
-- `styles.css` — Monochrome light/dark design tokens and typography
+- `index.html` — Homepage (Bio, photo, and contact links)
+- `styles.css` — Monochrome light/dark design tokens and Roboto typography
 - `theme.js` — Automatic OS light/dark detection with persistent toggle
 - `assets/photo.jpg` — Hero photo (replace with any square headshot or photograph; `styles.css` applies `grayscale(100%)` automatically, or remove `filter: grayscale(100%)` in `.hero-photo` for color)
-- `posts/hello-world.html` — First post
-- `posts/_template.html` — Copy to `posts/your-slug.html` to publish a new post, then add a `<li class="post-item">` entry in `index.html`
 - `CNAME` — Binds `aaronl.ai` on GitHub Pages
 
 ## Deploying to GitHub Pages + Porkbun
