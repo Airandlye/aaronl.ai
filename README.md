@@ -9,6 +9,8 @@ Personal website for Aaron Lai — static HTML, CSS, and lightweight JS designed
 - `theme.js` — Switches among the 12 Sanzo Wada 4-color combinations and saves visitor selection in `localStorage`
 - `assets/photo.jpg` — Headshot cropped cleanly to remove edge whitespace
 - `CNAME` — Binds `aaronl.ai` on GitHub Pages
+- `robots.txt` — Allows search indexing while opting out of AI training crawlers
+- `sitemap.xml` — Canonical XML sitemap for `https://aaronl.ai/`
 - `404.html` — Matching 404 page
 
 ## Deploying to GitHub Pages + Porkbun

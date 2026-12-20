@@ -1,0 +1,55 @@
+# robots.txt for https://aaronl.ai/
+# Policy: Allow search indexing & link previews; opt out of AI model training crawlers.
+
+# Allow standard search engines & search/citation crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Opt out of AI model training & bulk dataset scraping crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+# Default: allow all other standard crawlers & social link previews
+User-agent: *
+Allow: /
+
+Sitemap: https://aaronl.ai/sitemap.xml
