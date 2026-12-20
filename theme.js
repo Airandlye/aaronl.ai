@@ -56,7 +56,7 @@
     });
 
     allSpokes.forEach(function (spoke, s) {
-      var world = Math.abs(normDeg((s - 7) * 15 + rotorDeg));
+      var world = Math.abs(normDeg((7 - s) * 15 + rotorDeg));
       if (world < 7.5) {
         spoke.setAttribute("data-center", "true");
       } else {
@@ -75,7 +75,7 @@
   }
 
   function rotateToSpoke(s, animate, save) {
-    var world = normDeg((s - 7) * 15 + rotorDeg);
+    var world = normDeg((7 - s) * 15 + rotorDeg);
     rotorDeg -= world;
     var key = allSpokes[s].getAttribute("data-plate");
     if (!animate) {
@@ -92,8 +92,8 @@
     var key = PLATES[plate] ? plate : "245";
     var idx = ORDER.indexOf(key);
     if (idx === -1) idx = 7;
-    var w1 = Math.abs(normDeg((idx - 7) * 15 + rotorDeg));
-    var w2 = Math.abs(normDeg((idx + 5) * 15 + rotorDeg));
+    var w1 = Math.abs(normDeg((7 - idx) * 15 + rotorDeg));
+    var w2 = Math.abs(normDeg((7 - (idx + 12)) * 15 + rotorDeg));
     rotateToSpoke(w1 <= w2 ? idx : idx + 12, animate, save);
   }
 
@@ -114,14 +114,14 @@
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
     var step = e.key === "ArrowRight" ? 1 : -1;
-    rotorDeg -= step * 15;
-    var notch = ((7 - Math.round(rotorDeg / 15)) % 12 + 12) % 12;
+    rotorDeg += step * 15;
+    var notch = ((7 + Math.round(rotorDeg / 15)) % 12 + 12) % 12;
     var key = ORDER[notch];
     applyState(key, true);
     if (baseButtons[notch]) baseButtons[notch].focus();
   });
 
-  // Tactile drag / swipe-to-spin support
+  // Tactile drag / swipe-to-spin support (bottom of wheel moves with pointer)
   if (stage) {
     var down = false;
     var dragging = false;
@@ -146,8 +146,8 @@
         try { stage.setPointerCapture(e.pointerId); } catch (err) {}
       }
       if (!dragging) return;
-      rotorDeg = startDeg + dx * 0.36;
-      var notch = ((7 - Math.round(rotorDeg / 15)) % 12 + 12) % 12;
+      rotorDeg = startDeg - dx * 0.36;
+      var notch = ((7 + Math.round(rotorDeg / 15)) % 12 + 12) % 12;
       applyState(ORDER[notch], false);
     });
 
@@ -159,7 +159,7 @@
       rotor.classList.remove("is-dragging");
       try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
       rotorDeg = Math.round(rotorDeg / 15) * 15;
-      var notch = ((7 - Math.round(rotorDeg / 15)) % 12 + 12) % 12;
+      var notch = ((7 + Math.round(rotorDeg / 15)) % 12 + 12) % 12;
       applyState(ORDER[notch], true);
       setTimeout(function () { suppressClick = false; }, 60);
     };

@@ -334,7 +334,7 @@ button:focus-visible {
 /* ── Top Hero + Bio Band (Unified, Single Large "Aaron Lai") ─────────────── */
 .hero-band {
   background-color: var(--bg-top);
-  padding: 72px 0 60px;
+  padding: 42px 0 56px;
   transition: background-color 0.22s ease;
 }
 
@@ -525,47 +525,24 @@ i,
   font-size: 15.5px;
 }
 
-/* ── Footer: Sanzo Wada Plate Selector (Stationary Radial Swatch Fan) ───── */
-.site-footer {
-  background-color: var(--bg-band);
-  border-top: 1px solid var(--border);
-  padding: 32px 0 36px;
-  color: var(--ink-muted);
-  transition: background-color 0.22s ease, border-color 0.22s ease;
+/* ── Top Downward-Facing Dial: Sanzo Wada Plate Selector ─────────────────── */
+.top-dial-bar {
+  background-color: var(--bg-top);
+  transition: background-color 0.22s ease;
 }
 
 .wada-picker {
-  margin-bottom: 18px;
-}
-
-.wada-picker-label {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--ink-muted);
-  text-align: center;
-  margin-bottom: 4px;
-}
-
-.wada-picker-caption {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--ink-muted);
-  text-align: center;
-  min-height: 36px;
-  margin-top: 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
 }
 
 .wada-fan-stage {
   position: relative;
   width: 100%;
   max-width: 440px;
-  height: 146px;
+  height: 126px;
   margin: 0 auto;
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
@@ -578,7 +555,7 @@ i,
 .wada-dial-notch {
   position: absolute;
   left: 50%;
-  top: 1px;
+  top: 117px;
   transform: translateX(-50%);
   width: 10px;
   height: 6px;
@@ -591,7 +568,7 @@ i,
 .wada-dial-rotor {
   position: absolute;
   left: 50%;
-  top: 245px;
+  top: -119px;
   width: 0;
   height: 0;
   transform: rotate(var(--rotor-deg, 0deg));
@@ -607,7 +584,7 @@ i,
 .wada-fan-arc {
   position: absolute;
   left: 50%;
-  top: 245px;
+  top: -119px;
   width: 296px;
   height: 296px;
   margin-left: -148px;
@@ -621,11 +598,11 @@ i,
   --leaf-lift: 0px;
   position: absolute;
   left: -14px;
-  top: -215px;
+  top: 157px;
   width: 28px;
   height: 58px;
-  transform-origin: 14px 215px;
-  transform: rotate(calc((var(--i) - 7) * 15deg))
+  transform-origin: 14px -157px;
+  transform: rotate(calc((7 - var(--i)) * 15deg))
     translateY(var(--leaf-lift));
   border-radius: 5px;
   border: 1px solid var(--border);
@@ -655,7 +632,7 @@ i,
 .wada-leaf:nth-child(12) { --i: 11; }
 
 .wada-leaf:hover {
-  --leaf-lift: -4px;
+  --leaf-lift: 4px;
   opacity: 1;
   border-color: var(--border-strong);
   z-index: 15;
@@ -663,7 +640,7 @@ i,
 
 .wada-leaf[data-center="true"],
 .wada-leaf[aria-pressed="true"]:not([data-spoke]) {
-  --leaf-lift: -10px;
+  --leaf-lift: 10px;
   opacity: 1;
   border: 2px solid var(--accent);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
@@ -677,7 +654,7 @@ i,
   font-size: 9.5px;
   font-weight: 700;
   line-height: 1;
-  padding: 4px 0 3px;
+  padding: 3px 0 4px;
   background-color: var(--bg-card);
   color: var(--ink);
   transition: background-color 0.18s ease, color 0.18s ease;
@@ -702,8 +679,36 @@ i,
   display: block;
 }
 
+.wada-picker-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-top: 6px;
+}
+
+.wada-picker-caption {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-align: center;
+  min-height: 20px;
+  margin-top: 2px;
+}
+
+/* ── Minimal Footer ──────────────────────────────────────────────────────── */
+.site-footer {
+  background-color: var(--bg-band);
+  padding: 0 0 32px;
+  color: var(--ink-muted);
+  transition: background-color 0.22s ease;
+}
+
 .site-footer-meta {
-  padding-top: 16px;
+  padding-top: 18px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -723,8 +728,12 @@ i,
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 680px) {
+  .wada-picker-caption {
+    min-height: 38px;
+  }
+
   .hero-band {
-    padding: 48px 0 44px;
+    padding: 32px 0 44px;
   }
 
   .hero-grid {
@@ -750,15 +759,19 @@ i,
 
 @media (max-width: 520px) {
   .wada-fan-stage {
-    height: 130px;
+    height: 118px;
+  }
+
+  .wada-dial-notch {
+    top: 109px;
   }
 
   .wada-dial-rotor {
-    top: 209px;
+    top: -92px;
   }
 
   .wada-fan-arc {
-    top: 209px;
+    top: -92px;
     width: 240px;
     height: 240px;
     margin-left: -120px;
@@ -767,10 +780,10 @@ i,
 
   .wada-leaf {
     left: -11.5px;
-    top: -180px;
+    top: 128px;
     width: 23px;
     height: 52px;
-    transform-origin: 11.5px 180px;
+    transform-origin: 11.5px -128px;
   }
 }
 
