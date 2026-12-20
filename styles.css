@@ -488,6 +488,12 @@ i,
   align-items: start;
 }
 
+.work-role-current {
+  border-left: 2.5px solid var(--accent);
+  padding-left: 10px;
+  transition: border-color 0.22s ease;
+}
+
 .work-role-title {
   font-family: var(--font-serif);
   font-size: 19.5px;
