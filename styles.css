@@ -720,33 +720,6 @@ i,
   margin-top: 2px;
 }
 
-/* ── Minimal Footer ──────────────────────────────────────────────────────── */
-.site-footer {
-  background-color: var(--bg-band);
-  padding: 0 0 32px;
-  color: var(--ink-muted);
-  transition: background-color 0.22s ease;
-}
-
-.site-footer-meta {
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 13px;
-}
-
-.site-footer-meta a {
-  color: var(--ink-muted);
-  text-decoration: none;
-}
-
-.site-footer-meta a:hover {
-  color: var(--ink);
-}
-
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 680px) {
   .wada-picker-caption {
