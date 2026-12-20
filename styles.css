@@ -488,12 +488,6 @@ i,
   align-items: start;
 }
 
-.work-role-current {
-  border-left: 2.5px solid var(--accent);
-  padding-left: 10px;
-  transition: border-color 0.22s ease;
-}
-
 .work-role-title {
   font-family: var(--font-serif);
   font-size: 19.5px;
@@ -502,6 +496,31 @@ i,
   letter-spacing: -0.01em;
   color: var(--ink);
   margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.current-role-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+  transition: background-color 0.22s ease;
+  animation: currentDotPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes currentDotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current-role-dot {
+    animation: none;
+  }
 }
 
 .work-tags {
