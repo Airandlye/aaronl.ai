@@ -1,4 +1,5 @@
-/* Sanzo Wada 12-plate rotating radial dial controller — defaults to No. 245 centered */
+/* Sanzo Wada 12-plate rotating radial dial controller — defaults to No. 245 centered,
+   tucks into a compact top peek when idle, and pops out on hover / focus / tap. */
 (function () {
   var ORDER = ["339", "343", "243", "263", "279", "321", "318", "245", "340", "255", "325", "288"];
   var PLATES = {
@@ -17,6 +18,8 @@
   };
 
   var root = document.documentElement;
+  var slot = document.getElementById("wada-dial-slot");
+  var picker = document.getElementById("wada-picker");
   var stage = document.getElementById("wada-dial-stage");
   var rotor = document.getElementById("wada-rotor");
   var caption = document.getElementById("wada-caption");
@@ -41,6 +44,81 @@
 
   var allSpokes = Array.prototype.slice.call(rotor.querySelectorAll(".wada-leaf[data-spoke]"));
   var rotorDeg = 0;
+
+  // Peek-and-pop-out open/close state machine
+  var isOpen = false;
+  var closeTimer = null;
+  var down = false;
+  var dragging = false;
+  var justOpenedTouch = false;
+
+  function setOpen(open) {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    isOpen = open;
+    if (slot) {
+      slot.classList.toggle("is-open", open);
+    }
+  }
+
+  function scheduleClose(delay) {
+    if (down || dragging) return;
+    if (slot && slot.contains(document.activeElement) && document.activeElement !== document.body) {
+      // Only keep open on keyboard focus if focus-visible, not after a mouse click
+      if (document.activeElement.matches && document.activeElement.matches(":focus-visible")) {
+        return;
+      }
+    }
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      if (!down && !dragging) {
+        setOpen(false);
+      }
+    }, delay);
+  }
+
+  if (picker && slot) {
+    picker.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") {
+        setOpen(true);
+      }
+    });
+
+    picker.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") {
+        scheduleClose(110);
+      }
+    });
+
+    slot.addEventListener("focusin", function () {
+      setOpen(true);
+    });
+
+    slot.addEventListener("focusout", function (e) {
+      if (!slot.contains(e.relatedTarget)) {
+        if (!picker.matches(":hover")) {
+          scheduleClose(80);
+        }
+      }
+    });
+
+    document.addEventListener("pointerdown", function (e) {
+      if (isOpen && !picker.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen) {
+        setOpen(false);
+        if (slot.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+      }
+    });
+  }
 
   function normDeg(d) {
     var m = ((d + 180) % 360 + 360) % 360 - 180;
@@ -101,10 +179,12 @@
 
   allSpokes.forEach(function (spoke, s) {
     spoke.addEventListener("click", function (e) {
-      if (suppressClick) {
+      if (suppressClick || justOpenedTouch) {
+        justOpenedTouch = false;
         e.preventDefault();
         return;
       }
+      setOpen(true);
       rotateToSpoke(s, true, true);
     });
   });
@@ -113,6 +193,7 @@
   rotor.addEventListener("keydown", function (e) {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
+    setOpen(true);
     var step = e.key === "ArrowRight" ? 1 : -1;
     rotorDeg += step * 15;
     var notch = ((7 + Math.round(rotorDeg / 15)) % 12 + 12) % 12;
@@ -123,13 +204,17 @@
 
   // Tactile drag / swipe-to-spin support (bottom of wheel moves with pointer)
   if (stage) {
-    var down = false;
-    var dragging = false;
     var startX = 0;
     var startDeg = 0;
 
     stage.addEventListener("pointerdown", function (e) {
       if (e.button && e.button !== 0) return;
+      if (!isOpen && e.pointerType === "touch") {
+        justOpenedTouch = true;
+      } else {
+        justOpenedTouch = false;
+      }
+      setOpen(true);
       down = true;
       dragging = false;
       startX = e.clientX;
@@ -141,6 +226,7 @@
       var dx = e.clientX - startX;
       if (!dragging && Math.abs(dx) > 6) {
         dragging = true;
+        justOpenedTouch = false;
         suppressClick = true;
         rotor.classList.add("is-dragging");
         try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -161,6 +247,9 @@
       rotorDeg = Math.round(rotorDeg / 15) * 15;
       var notch = ((7 + Math.round(rotorDeg / 15)) % 12 + 12) % 12;
       applyState(ORDER[notch], true);
+      if (e.pointerType === "mouse" && picker && !picker.matches(":hover")) {
+        scheduleClose(140);
+      }
       setTimeout(function () { suppressClick = false; }, 60);
     };
 

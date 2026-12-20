@@ -334,7 +334,7 @@ button:focus-visible {
 /* ── Top Hero + Bio Band (Unified, Single Large "Aaron Lai") ─────────────── */
 .hero-band {
   background-color: var(--bg-top);
-  padding: 42px 0 56px;
+  padding: 28px 0 56px;
   transition: background-color 0.22s ease;
 }
 
@@ -490,9 +490,9 @@ i,
 
 .work-role-title {
   font-family: var(--font-serif);
-  font-size: 19.5px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.28;
+  line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--ink);
   margin-bottom: 10px;
@@ -501,25 +501,52 @@ i,
   gap: 8px;
 }
 
-.current-role-dot {
+.work-role-name {
   display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent);
+  line-height: 1;
+}
+
+.current-role-now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   flex-shrink: 0;
-  transition: background-color 0.22s ease;
-  animation: currentDotPulse 2.8s ease-in-out infinite;
+  transform: translateY(-1px);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
-@keyframes currentDotPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+.current-role-now-text {
+  display: inline-block;
+  line-height: 1;
+  margin-right: -0.07em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .current-role-dot {
-    animation: none;
+@supports (text-box-trim: trim-both) {
+  .work-role-name {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+
+  .current-role-now {
+    transform: none;
+  }
+
+  .current-role-now-text {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
   }
 }
 
@@ -550,15 +577,35 @@ i,
   font-size: 15.5px;
 }
 
-/* ── Top Downward-Facing Dial: Sanzo Wada Plate Selector ─────────────────── */
-.top-dial-bar {
-  background-color: var(--bg-top);
-  transition: background-color 0.22s ease;
+/* ── Top Downward-Facing Dial: Peek-and-Pop-Out Sanzo Wada Plate Selector ── */
+.top-dial-slot {
+  position: relative;
+  height: 44px;
+  z-index: 40;
+  flex-shrink: 0;
+}
+
+.top-dial-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-height: 44px;
+  overflow: hidden;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  pointer-events: none;
+  transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.28s ease;
 }
 
 .wada-picker {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+  pointer-events: none;
 }
 
 .wada-fan-stage {
@@ -570,11 +617,85 @@ i,
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.9;
+  transform: translateY(-64px);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.wada-picker-meta {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Expanded / Popped-Out State */
+.top-dial-slot.is-open .top-dial-drawer,
+.top-dial-slot:has(:focus-visible) .top-dial-drawer {
+  max-height: 224px;
+  background-color: var(--bg-top);
+  border-bottom-color: var(--border);
+  box-shadow: var(--photo-shadow);
+}
+
+.top-dial-slot.is-open .wada-picker,
+.top-dial-slot:has(:focus-visible) .wada-picker {
+  pointer-events: auto;
+}
+
+.top-dial-slot.is-open .wada-fan-stage,
+.top-dial-slot:has(:focus-visible) .wada-fan-stage {
+  transform: translateY(0);
+  opacity: 1;
   cursor: grab;
 }
 
-.wada-fan-stage:active {
+.top-dial-slot.is-open .wada-fan-stage:active,
+.top-dial-slot:has(:focus-visible) .wada-fan-stage:active {
   cursor: grabbing;
+}
+
+.top-dial-slot.is-open .wada-picker-meta,
+.top-dial-slot:has(:focus-visible) .wada-picker-meta {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.top-dial-slot.is-open .wada-dial-notch,
+.top-dial-slot:has(:focus-visible) .wada-dial-notch {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .top-dial-slot:has(.wada-picker:hover) .top-dial-drawer {
+    max-height: 224px;
+    background-color: var(--bg-top);
+    border-bottom-color: var(--border);
+    box-shadow: var(--photo-shadow);
+  }
+
+  .top-dial-slot:has(.wada-picker:hover) .wada-picker {
+    pointer-events: auto;
+  }
+
+  .top-dial-slot:has(.wada-picker:hover) .wada-fan-stage {
+    transform: translateY(0);
+    opacity: 1;
+    cursor: grab;
+  }
+
+  .top-dial-slot:has(.wada-picker:hover) .wada-picker-meta {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .top-dial-slot:has(.wada-picker:hover) .wada-dial-notch {
+    opacity: 1;
+  }
 }
 
 .wada-dial-notch {
@@ -588,6 +709,8 @@ i,
   z-index: 25;
   pointer-events: none;
   display: block;
+  opacity: 0;
+  transition: opacity 0.22s ease;
 }
 
 .wada-dial-rotor {
@@ -746,7 +869,7 @@ i,
   }
 
   .hero-band {
-    padding: 32px 0 44px;
+    padding: 20px 0 44px;
   }
 
   .hero-grid {
@@ -771,8 +894,17 @@ i,
 }
 
 @media (max-width: 520px) {
+  .top-dial-slot {
+    height: 40px;
+  }
+
+  .top-dial-drawer {
+    max-height: 40px;
+  }
+
   .wada-fan-stage {
     height: 118px;
+    transform: translateY(-59px);
   }
 
   .wada-dial-notch {
@@ -800,4 +932,12 @@ i,
   }
 }
 
-
+@media (prefers-reduced-motion: reduce) {
+  .top-dial-drawer,
+  .wada-fan-stage,
+  .wada-picker-meta,
+  .wada-dial-rotor,
+  .wada-leaf {
+    transition: none;
+  }
+}
