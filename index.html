@@ -12,7 +12,7 @@
   <meta property="og:description" content="Product at Waymo. Previously Aurora, Labelbox, and Microsoft.">
   <meta property="og:url" content="https://aaronl.ai/">
   <link rel="canonical" href="https://aaronl.ai/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141413'/%3E%3Ctext x='16' y='21.5' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='15' font-weight='600' fill='%23faf9f6' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23052d3f'/%3E%3Crect x='5' y='19' width='22' height='5' fill='%23f5c0a2'/%3E%3Ctext x='16' y='21.5' font-family='Roboto,sans-serif' font-size='16' font-weight='700' fill='%23e8fdf5' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 
   <script>
     (function () {
@@ -27,72 +27,172 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a href="/" class="site-brand" id="nav-home">Aaron Lai</a>
-      <div class="site-nav">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </button>
+  <div class="theme-corner">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Hero Band (Mint) — Single Large Title -->
+  <header class="hero-band">
+    <div class="container hero-inner">
+      <div class="hero-intro">
+        <h1 class="hero-title" id="hero-heading">Aaron Lai</h1>
+        <p class="hero-affiliation">Product @ Waymo &middot; Seattle</p>
+        <p class="hero-contact">aaron [at] aaronl [dot] ai</p>
+
+        <ul class="hero-links">
+          <li>
+            <a href="mailto:aaron@aaronl.ai" class="no-highlight" id="link-email" title="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/aeronlai/" class="no-highlight" id="link-linkedin" target="_blank" rel="noopener" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+        </ul>
+
+        <nav aria-label="Section navigation">
+          <ul class="hero-nav">
+            <li><a href="#about" id="nav-about">About</a></li>
+            <li><a href="#work" id="nav-work">Work</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="hero-photo-col">
+        <div class="hero-photo-frame">
+          <img src="assets/photo.jpg" alt="Sunlit afternoon view across Puget Sound toward Pacific Northwest evergreens" width="196" height="196">
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero" id="about" aria-labelledby="hero-heading">
-      <div class="hero-content">
-        <h1 id="hero-heading">Aaron Lai</h1>
-        <div class="bio">
+  <main>
+    <!-- About Band (Warm Alabaster) -->
+    <section class="about-band" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 class="section-title" id="about-heading">About</h2>
+        <div class="about-prose">
           <p>
-            I work on product at <a href="https://waymo.com" class="prose-link" target="_blank" rel="noopener">Waymo</a>, helping bring autonomous driving into everyday life.
+            Hi, I'm Aaron. I work on product at <a href="https://waymo.com" target="_blank" rel="noopener">Waymo</a>, helping bring autonomous driving into everyday life. I'm based in Seattle.
           </p>
           <p>
-            Previously, I was a product manager at <strong>Aurora</strong>, <strong>Labelbox</strong>, and <strong>Microsoft</strong>, building across self-driving vehicles, AI data infrastructure, and developer software.
+            Previously, I was a product manager at <a href="https://aurora.tech" target="_blank" rel="noopener">Aurora</a>, <a href="https://labelbox.com" target="_blank" rel="noopener">Labelbox</a>, and <a href="https://microsoft.com" target="_blank" rel="noopener">Microsoft</a>, building across self-driving vehicles, AI data infrastructure, and developer &amp; cloud platforms.
           </p>
           <p>
-            Earlier, I studied Computational Biology at the <strong>University of Pennsylvania</strong> and spent time at <strong>Yale-NUS College</strong>. Based in Seattle.
+            Before moving into product, I studied Computational Biology at the <a href="https://www.upenn.edu" target="_blank" rel="noopener">University of Pennsylvania</a> and spent time at <strong>Yale-NUS College</strong>, working on bioinformatics and clinical data research.
           </p>
-        </div>
-
-        <div class="contact-links">
-          <a href="mailto:aaron@aaronl.ai" class="contact-link" id="link-email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-            </svg>
-            <span>aaron@aaronl.ai</span>
-          </a>
-          <a href="https://www.linkedin.com/in/aeronlai/" class="contact-link" id="link-linkedin" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-          <!-- Optional extra links: uncomment and fill in URLs whenever ready
-          <a href="https://github.com/YOUR_HANDLE" class="contact-link" id="link-github" target="_blank" rel="noopener">
-            <span>GitHub</span>
-          </a>
-          <a href="https://x.com/YOUR_HANDLE" class="contact-link" id="link-x" target="_blank" rel="noopener">
-            <span>X</span>
-          </a>
-          -->
         </div>
       </div>
+    </section>
 
-      <div class="hero-photo-wrap">
-        <img src="assets/photo.jpg" alt="Puget Sound evergreens in monochrome" class="hero-photo" width="156" height="156">
+    <!-- Work / Projects Band (Mint — 2-column slim.computer/#projects layout) -->
+    <section class="projects-band" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <h2 class="section-title" id="work-heading">Work</h2>
+        <p class="projects-intro">Selected product roles and areas I've worked on.</p>
+
+        <div class="project-list">
+          <div class="project-row">
+            <div class="project-summary">
+              <h3 class="project-title">Waymo</h3>
+              <p class="project-meta">Product Manager</p>
+              <div class="project-tags">
+                <span class="tag tag-autonomy">autonomy</span>
+                <span class="tag tag-ai">embodied ai</span>
+              </div>
+            </div>
+            <div class="project-desc">
+              <p>
+                Building product capabilities that scale fully autonomous ride-hailing in the physical world, bridging ML behavior, rider experience, and fleet operations.
+              </p>
+            </div>
+          </div>
+
+          <div class="project-row">
+            <div class="project-summary">
+              <h3 class="project-title">Aurora</h3>
+              <p class="project-meta">Product Manager</p>
+              <div class="project-tags">
+                <span class="tag tag-autonomy">autonomy</span>
+                <span class="tag tag-platform">freight &amp; fleet</span>
+              </div>
+            </div>
+            <div class="project-desc">
+              <p>
+                Worked on autonomous trucking and self-driving systems tooling to help move commercial freight safely at highway scale.
+              </p>
+            </div>
+          </div>
+
+          <div class="project-row">
+            <div class="project-summary">
+              <h3 class="project-title">Labelbox</h3>
+              <p class="project-meta">Product Manager</p>
+              <div class="project-tags">
+                <span class="tag tag-ai">ai data</span>
+                <span class="tag tag-platform">ml tooling</span>
+              </div>
+            </div>
+            <div class="project-desc">
+              <p>
+                Built training-data, annotation, and evaluation workflows used by machine learning teams developing computer vision and foundation model pipelines.
+              </p>
+            </div>
+          </div>
+
+          <div class="project-row">
+            <div class="project-summary">
+              <h3 class="project-title">Microsoft</h3>
+              <p class="project-meta">Product Manager</p>
+              <div class="project-tags">
+                <span class="tag tag-platform">software</span>
+              </div>
+            </div>
+            <div class="project-desc">
+              <p>
+                Shipped enterprise and developer-facing software experiences in Redmond, focusing on reliability and day-to-day workflow ergonomics.
+              </p>
+            </div>
+          </div>
+
+          <div class="project-row">
+            <div class="project-summary">
+              <h3 class="project-title">Penn &amp; Bioinformatics</h3>
+              <p class="project-meta">B.A. Computational Biology</p>
+              <div class="project-tags">
+                <span class="tag tag-bio">comp bio</span>
+              </div>
+            </div>
+            <div class="project-desc">
+              <p>
+                Studied computational biology at Penn (with time at Yale-NUS College) and conducted research across Penn Medicine, Wharton, and Seattle Children's.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -100,7 +200,7 @@
   <footer class="site-footer">
     <div class="container site-footer-inner">
       <span>Aaron Lai</span>
-      <span>aaronl.ai</span>
+      <a href="mailto:aaron@aaronl.ai">aaron@aaronl.ai</a>
     </div>
   </footer>
 
