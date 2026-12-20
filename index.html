@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-wada="343">
+<html lang="en" data-wada="339">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,14 +12,15 @@
   <meta property="og:description" content="Product manager at Waymo, helping cars perceive a little better. Previously Aurora, Labelbox, and Microsoft.">
   <meta property="og:url" content="https://aaronl.ai/">
   <link rel="canonical" href="https://aaronl.ai/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23064f6e'/%3E%3Ctext x='16' y='21.5' font-family='Roboto,sans-serif' font-size='16' font-weight='700' fill='%23ebd3a2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2340456a'/%3E%3Ctext x='16' y='21.5' font-family='Roboto,sans-serif' font-size='16' font-weight='700' fill='%23eef4f6' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("aaronl-theme");
-        if (t === "dark" || t === "light") {
-          document.documentElement.setAttribute("data-theme", t);
+        var allowed = ["339","343","243","249","263","268","271","279","296","302","310","321"];
+        var saved = localStorage.getItem("aaronl-wada");
+        if (saved && allowed.indexOf(saved) !== -1) {
+          document.documentElement.setAttribute("data-wada", saved);
         }
       } catch (e) {}
     })();
@@ -31,18 +32,6 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="theme-corner">
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-      </svg>
-    </button>
-  </div>
-
   <!-- Top Band: Unified Single-Heading Hero + Conversational Bio -->
   <header class="hero-band">
     <div class="container hero-grid">
@@ -83,7 +72,7 @@
 
       <div class="hero-photo-col">
         <div class="hero-photo-card">
-          <img src="assets/photo.jpg" alt="Sunlit afternoon view across Puget Sound toward Pacific Northwest evergreens" width="176" height="176">
+          <img src="assets/photo.jpg" alt="Aaron Lai" width="180" height="180">
         </div>
       </div>
     </div>
@@ -176,16 +165,82 @@
     </div>
   </main>
 
+  <!-- Footer: 12 Curated Sanzo Wada 4-Color Combinations -->
   <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <span>Aaron Lai</span>
-      <span class="wada-colophon" title="Sanzo Wada color combination">
-        <span class="wada-dot" style="background-color: var(--wada-1);"></span>
-        <span class="wada-dot" style="background-color: var(--wada-2);"></span>
-        <span class="wada-dot" style="background-color: var(--wada-3);"></span>
-        <span class="wada-dot" style="background-color: var(--wada-4);"></span>
-      </span>
-      <a href="mailto:aaron@aaronl.ai">aaron@aaronl.ai</a>
+    <div class="container">
+      <div class="wada-picker" aria-label="Color palette selector">
+        <div class="wada-picker-header">
+          <span class="wada-picker-label">Palette &middot; Sanzo Wada</span>
+          <span class="wada-picker-caption" id="wada-caption">No. 339 &mdash; Ochraceous Salmon &middot; English Red &middot; Light Glaucous Blue &middot; Violet Blue</span>
+        </div>
+
+        <div class="wada-grid" role="group" aria-label="Choose a Sanzo Wada 4-color combination">
+          <button type="button" class="wada-option" id="wada-btn-339" data-plate="339" aria-pressed="true" title="No. 339: Ochraceous Salmon, English Red, Light Glaucous Blue, Violet Blue">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#d8a37b"></span><span style="background:#d96629"></span><span style="background:#a5c8d1"></span><span style="background:#40456a"></span></span>
+            <span>339</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-343" data-plate="343" aria-pressed="false" title="No. 343: Ivory Buff, Burnt Sienna, Deep Grayish Olive, Vandar Poel's Blue">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#ebd3a2"></span><span style="background:#ae5224"></span><span style="background:#635a3a"></span><span style="background:#064f6e"></span></span>
+            <span>343</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-243" data-plate="243" aria-pressed="false" title="No. 243: Ivory Buff, Raw Sienna, Olive Green, Slate Color">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#ebd3a2"></span><span style="background:#bb7125"></span><span style="background:#6b7140"></span><span style="background:#34454c"></span></span>
+            <span>243</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-249" data-plate="249" aria-pressed="false" title="No. 249: Ecru, Olive Ocher, Hay's Russet, Dark Medici Blue">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#c2ae93"></span><span style="background:#d6b43e"></span><span style="background:#793327"></span><span style="background:#547076"></span></span>
+            <span>249</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-263" data-plate="263" aria-pressed="false" title="No. 263: Turquoise Green, Pinkish Cinnamon, Burnt Sienna, Slate Color">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#b5decc"></span><span style="background:#eeb480"></span><span style="background:#ae5224"></span><span style="background:#34454c"></span></span>
+            <span>263</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-268" data-plate="268" aria-pressed="false" title="No. 268: Nile Blue, Light Brown Drab, Raw Sienna, Deep Slate Olive">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#bce4e5"></span><span style="background:#b59392"></span><span style="background:#bb7125"></span><span style="background:#253122"></span></span>
+            <span>268</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-271" data-plate="271" aria-pressed="false" title="No. 271: Cobalt Green, Green Blue, Pomegranate Purple, Deep Slate Green">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#96d1aa"></span><span style="background:#099197"></span><span style="background:#b71f57"></span><span style="background:#112f2c"></span></span>
+            <span>271</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-279" data-plate="279" aria-pressed="false" title="No. 279: Ecru, Vinaceous Cinnamon, Raw Sienna, Dark Tyrian Blue">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#c2ae93"></span><span style="background:#eea78c"></span><span style="background:#bb7125"></span><span style="background:#12354e"></span></span>
+            <span>279</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-296" data-plate="296" aria-pressed="false" title="No. 296: Sulpher Yellow, Ochraceous Salmon, Pale Raw Umber, Slate Color">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#f5ecc2"></span><span style="background:#d8a37b"></span><span style="background:#71502f"></span><span style="background:#34454c"></span></span>
+            <span>296</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-302" data-plate="302" aria-pressed="false" title="No. 302: Nile Blue, Cream Yellow, Ecru, Antwerp Blue">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#bce4e5"></span><span style="background:#fdbf68"></span><span style="background:#c2ae93"></span><span style="background:#007190"></span></span>
+            <span>302</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-310" data-plate="310" aria-pressed="false" title="No. 310: Sulpher Yellow, Pinkish Cinnamon, Olive, Deep Slate Olive">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#f5ecc2"></span><span style="background:#eeb480"></span><span style="background:#837e31"></span><span style="background:#253122"></span></span>
+            <span>310</span>
+          </button>
+
+          <button type="button" class="wada-option" id="wada-btn-321" data-plate="321" aria-pressed="false" title="No. 321: Sulpher Yellow, Salvia Blue, Light Brown Drab, Deep Slate Olive">
+            <span class="wada-bars" aria-hidden="true"><span style="background:#f5ecc2"></span><span style="background:#97acc8"></span><span style="background:#b59392"></span><span style="background:#253122"></span></span>
+            <span>321</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="site-footer-meta">
+        <span>Aaron Lai</span>
+        <a href="mailto:aaron@aaronl.ai">aaron@aaronl.ai</a>
+      </div>
     </div>
   </footer>
 

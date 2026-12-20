@@ -1,14 +1,15 @@
 # aaronl.ai
 
-Personal website for Aaron Lai — static HTML & CSS designed for GitHub Pages.
+Personal website for Aaron Lai — static HTML, CSS, and lightweight JS designed for GitHub Pages.
 
 ## Structure
 
-- `index.html` — Homepage (Bio, photo, and contact links)
-- `styles.css` — Monochrome light/dark design tokens and Roboto typography
-- `theme.js` — Automatic OS light/dark detection with persistent toggle
-- `assets/photo.jpg` — Hero photo (replace with any square headshot or photograph; `styles.css` applies `grayscale(100%)` automatically, or remove `filter: grayscale(100%)` in `.hero-photo` for color)
+- `index.html` — Homepage (Hero bio, cropped headshot, Selected Work, and 12-option Sanzo Wada footer palette picker)
+- `styles.css` — Roboto + Roboto Mono typography and 12 curated 4-color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (defaulting to **No. 339**)
+- `theme.js` — Switches among the 12 Sanzo Wada 4-color combinations and saves visitor selection in `localStorage`
+- `assets/photo.jpg` — Headshot cropped cleanly to remove edge whitespace
 - `CNAME` — Binds `aaronl.ai` on GitHub Pages
+- `404.html` — Matching 404 page
 
 ## Deploying to GitHub Pages + Porkbun
 
