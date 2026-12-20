@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Aaron Lai</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("aaronl-theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="site-brand" id="nav-home">Aaron Lai</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Page not found</h1>
+        <div class="bio">
+          <p>That page doesn't exist. Head back to <a href="/" class="prose-link" id="link-return-home">aaronl.ai</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
